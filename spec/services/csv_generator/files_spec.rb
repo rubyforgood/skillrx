@@ -14,7 +14,7 @@ RSpec.describe CsvGenerator::Files do
     let!(:topic) { create(:topic, :with_documents, language:) }
     let(:data) do
       header.tap do |csv|
-        topic.documents.each do |document|
+        topic.documents.sort_by(&:id).each do |document|
           csv << "#{document.id},#{topic.id},test_image.png,#{document.content_type},#{document.byte_size}\n"
         end
       end
@@ -27,7 +27,7 @@ RSpec.describe CsvGenerator::Files do
     context "when document filename is prefixed with [skillrx_internal_upload]" do
       let(:data) do
         header.tap do |csv|
-          topic.documents.each do |document|
+          topic.documents.sort_by(&:id).each do |document|
             csv << "#{document.id},#{topic.id},#{topic.id}_#{topic.provider.file_name_prefix.parameterize}_#{topic.published_at_year}_#{topic.published_at_month}_test_image.png,#{document.content_type},#{document.byte_size}\n"
           end
         end
@@ -57,6 +57,18 @@ RSpec.describe CsvGenerator::Files do
 
     it "generates empty csv" do
       expect(subject.perform).to eq(header)
+    end
+  end
+
+  context "when an older topic was updated after a newer one" do
+    let!(:older) { create(:topic, :with_documents, language:) }
+    let!(:newer) { create(:topic, :with_documents, language:) }
+
+    before { older.update!(title: "Renamed") }
+
+    it "lists files by topic ID" do
+      topic_ids = subject.perform.lines.drop(1).map { |line| line.split(",")[1].to_i }
+      expect(topic_ids).to eq([ older.id, newer.id ])
     end
   end
 end

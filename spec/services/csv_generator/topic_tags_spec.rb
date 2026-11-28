@@ -14,7 +14,7 @@ RSpec.describe CsvGenerator::TopicTags do
     let!(:topic) { create(:topic, :tagged, language:) }
     let(:data) do
       header.tap do |csv|
-        topic.taggings.each do |tagging|
+        topic.taggings.sort_by(&:tag_id).each do |tagging|
           csv << "#{topic.id},#{tagging.tag.id}\n"
         end
       end
@@ -39,6 +39,17 @@ RSpec.describe CsvGenerator::TopicTags do
 
     it "generates empty csv" do
       expect(subject.perform).to eq(header)
+    end
+  end
+
+  context "when an older topic was updated after a newer one" do
+    let!(:older) { create(:topic, :tagged, language:) }
+    let!(:newer) { create(:topic, :tagged, language:) }
+
+    before { older.update!(title: "Renamed") }
+
+    it "lists rows by topic ID" do
+      expect(subject.perform.lines.drop(1).map { |line| line.split(",").first.to_i }).to eq([ older.id, newer.id ])
     end
   end
 end

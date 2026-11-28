@@ -39,4 +39,15 @@ RSpec.describe CsvGenerator::TopicAuthors do
       expect(subject.perform).to eq(header)
     end
   end
+
+  context "when an older topic was updated after a newer one" do
+    let!(:older) { create(:topic,  language:) }
+    let!(:newer) { create(:topic,  language:) }
+
+    before { older.update!(title: "Renamed") }
+
+    it "lists topics by ID" do
+      expect(subject.perform.lines.drop(1).map { |line| line.split(",").first.to_i }).to eq([ older.id, newer.id ])
+    end
+  end
 end
