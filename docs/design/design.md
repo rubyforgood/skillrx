@@ -308,7 +308,9 @@ The rule for every table (decided 2026-11-25, see decisions.md):
     "edited". It was a "Record" card on the right, stretched to the height of the left column.
     Dates only by default ("Nov 27, 2026"); users and beacons pass `with_time: true` ("Nov 27,
     2026 at 3:04 PM"), since when someone joined or a beacon was provisioned can matter to the
-    hour. Preview: `previews/record-page.html`.
+    hour. Times show in the viewer's own time zone: the server renders UTC (marked "UTC" when the
+    time shows) and the `local-time` controller rewrites it in the browser, with the full date,
+    time and zone in the tooltip. Preview: `previews/record-page.html`.
   - **Say a fact once:** what's under the name (a provider's type) isn't repeated in Details.
   - **A count links to what it counts** when there's a list for it: "13 topics" opens the topics
     list filtered to the provider, in any state, so the list matches the number.
