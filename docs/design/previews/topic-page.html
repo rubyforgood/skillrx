@@ -1,0 +1,287 @@
+<title>SkillRx topic page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: a sticky chooser (Today / A / B, Desktop / Phone), then a topic's record page in the
+     SkillRx shell, then numbered notes keyed to markers and a short "where it applies" list. Single
+     light look on purpose: it previews SkillRx, which is light only. Values are SkillRx's tokens:
+     logo blue, slate neutrals, 16px surfaces, 8px controls. */
+  :root {
+    --brand-50: #eef6fb; --brand-100: #d5e8f4; --brand-600: #055889; --brand-700: #044a72;
+    --n-50: #f8fafc; --n-100: #f1f5f9; --n-200: #e2e8f0; --n-300: #cbd5e1; --n-500: #64748b; --n-700: #334155; --n-900: #0f172a;
+    --mark: #e11d48;
+    --font: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--n-900); background: var(--n-100); font-size: 14px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-block: 0 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+
+  .chooser { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--n-900); color: #fff; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 24px; padding: 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--n-900); }
+  .chooser .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chooser b { font-weight: 600; margin-right: 4px; }
+  .chooser button { background: #374151; color: #fff; border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  .chooser button[aria-pressed="true"] { background: #fff; color: var(--n-900); font-weight: 600; }
+  .chooser label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  h1.doc { font-size: 26px; margin: 8px 0 6px; text-wrap: balance; }
+  .lede { color: var(--n-700); max-width: 74ch; line-height: 1.55; margin: 0 0 20px; }
+
+  .stage { display: flex; justify-content: center; }
+  .app { width: 100%; max-width: 1180px; background: var(--n-50); border: 1px solid var(--n-200); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgb(15 23 42 / .08); container-type: inline-size; }
+  [data-device="phone"] .app { max-width: 390px; }
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 560px; }
+  @container (max-width: 700px) { .shell { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } .topbar { display: flex !important; } }
+  .topbar { display: none; height: 56px; align-items: center; gap: 12px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--n-200); font-weight: 800; color: var(--brand-600); }
+  .rail { background: #fff; border-right: 1px solid var(--n-200); }
+  .logo { height: 60px; display: flex; align-items: center; padding: 0 18px; border-bottom: 1px solid var(--n-200); font-weight: 800; color: var(--brand-600); letter-spacing: .02em; }
+  .nav { padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+  .nav span { padding: 8px 10px; border-radius: 8px; color: var(--n-700); font-weight: 500; }
+  .nav .sub { padding-left: 24px; font-size: 14px; font-weight: 400; }
+  .nav .cur { background: var(--brand-50); color: var(--brand-700); font-weight: 600; }
+
+  .page { padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; min-width: 0; position: relative; }
+  @container (max-width: 700px) { .page { padding: 20px 16px 32px; } }
+  .ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 16px; }
+  .ph h2 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
+  .ph .subt { margin: 4px 0 0; color: var(--n-500); font-size: 15px; }
+  .acts { display: flex; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; font-weight: 500; background: none; color: var(--n-700); }
+  .btn.sec { border-color: var(--n-500); background: #fff; color: var(--n-900); }
+  .back { margin: -8px 0 0; font-size: 14px; color: var(--brand-700); }
+
+  .grid2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .grid2.top { align-items: start; }
+  @container (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+  .stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .one { max-width: 760px; display: flex; flex-direction: column; gap: 20px; }
+  .surface { background: #fff; border: 1px solid var(--n-200); border-radius: 16px; box-shadow: 0 1px 2px rgb(15 23 42 / .05); min-width: 0; }
+  .shead { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--n-200); }
+  .shead h3 { margin: 0; font-size: 15px; }
+  .shead .cnt { font-size: 13px; color: var(--n-500); }
+  .sbody { padding: 20px 24px; }
+  dl.details { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px 24px; align-items: baseline; }
+  @container (max-width: 700px) { dl.details { grid-template-columns: minmax(0, 1fr); gap: 4px; } dl.details dd { margin-bottom: 12px; } }
+  dl.details dt { color: var(--n-500); font-size: 14px; }
+  dl.details dd { margin: 0; font-size: 15px; }
+  dl.stacked { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  dl.stacked dd { margin-bottom: 14px; }
+  .muted { color: var(--n-500); }
+  .chip { display: inline-block; background: var(--n-100); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+  a.lnk { color: var(--brand-700); text-decoration: none; font-weight: 500; }
+  a.lnk:hover { text-decoration: underline; }
+  .people { list-style: none; margin: 0; padding: 8px 0; }
+  .people li { display: flex; align-items: center; gap: 10px; padding: 8px 24px; }
+  .av { width: 28px; height: 28px; border-radius: 999px; background: var(--brand-100); color: var(--brand-700); display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; }
+  .meta { margin: 0; font-size: 13px; color: var(--n-500); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .meta b { font-weight: 500; color: var(--n-700); }
+
+  .mk { position: absolute; z-index: 3; width: 22px; height: 22px; border-radius: 999px; background: var(--mark); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
+  .mk.inline { position: static; display: inline-grid; vertical-align: middle; margin-left: 8px; }
+  .no-marks .mk { display: none; }
+  .v { display: none; }
+  [data-view="today"] .v-today, [data-view="a"] .v-a, [data-view="b"] .v-b { display: contents; }
+
+  .notes { margin-top: 28px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .note { background: #fff; border: 1px solid var(--n-200); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .note h3 { margin: 0; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+  .note h3 .n { width: 22px; height: 22px; border-radius: 999px; background: var(--mark); color: #fff; font-size: 12px; display: grid; place-items: center; flex: none; }
+  .note p { margin: 0; line-height: 1.55; color: var(--n-700); }
+  .note .src { font-size: 13px; color: var(--n-500); }
+  .why { margin-top: 28px; max-width: 78ch; line-height: 1.6; color: var(--n-700); }
+  .why h2 { font-size: 18px; color: var(--n-900); margin: 0 0 8px; }
+  .why p, .why ul { margin: 0 0 12px; }
+  .why code { font-size: 13px; background: #fff; border: 1px solid var(--n-200); border-radius: 4px; padding: 0 4px; }
+  .rec-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #166534; background: #e8f5ee; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+  .pill { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: #e8f5ee; color: #166534; font-size: 12px; font-weight: 600; }
+  .titlerow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .subt .dot { margin: 0 6px; color: var(--n-300); }
+  .docs { list-style: none; margin: 0; padding: 0; }
+  .docs li { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--n-200); min-width: 0; }
+  .docs li:first-child { border-top: 0; }
+  .docs svg { width: 18px; height: 18px; color: var(--n-500); flex: none; }
+  .docs .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .docs .sz { font-size: 13px; color: var(--n-500); flex: none; }
+  .docs .dl { font-size: 13px; font-weight: 500; color: var(--n-700); flex: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .wrapall { word-break: break-all; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .props { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px 12px; margin: 0; align-items: baseline; }
+  .props dt { color: var(--n-500); font-size: 13px; }
+  .props dd { margin: 0; font-size: 14px; min-width: 0; }
+  .order-first { order: -1; }
+  @container (min-width: 901px) { .order-first { order: 0; } }
+  .grid2.top > .stack, .grid2.top > section { align-self: start; }
+  .stretch { align-items: stretch; }
+</style>
+
+<div class="wrap" id="root" data-view="a" data-device="desktop">
+  <div class="chooser" role="toolbar" aria-label="Preview options">
+    <div class="grp" role="group" aria-label="Version">
+      <b>Show</b>
+      <button type="button" data-k="view" data-v="today" aria-pressed="false">Today</button>
+      <button type="button" data-k="view" data-v="a" aria-pressed="true">A: one column (recommended)</button>
+      <button type="button" data-k="view" data-v="b" aria-pressed="false">B: properties on the right</button>
+    </div>
+    <div class="grp" role="group" aria-label="Width">
+      <b>Width</b>
+      <button type="button" data-k="device" data-v="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-k="device" data-v="phone" aria-pressed="false">Phone</button>
+    </div>
+    <label><input type="checkbox" id="marks" checked> Numbered markers</label>
+  </div>
+
+  <h1 class="doc">Topic page: the "Details" card</h1>
+  <p class="lede">A topic's page has a right-hand "Details" card with seven facts, each label stacked over its value: language, provider, published, UID, tags, added and last updated. It's taller than the description and documents beside it, so the left column ends in empty space, the UID breaks mid-string, and on a phone the provider and language land at the very bottom, under the documents. It mixes three kinds of fact: what identifies the topic, what describes it, and when the database row changed. Two ways to fix it; A is recommended.</p>
+
+  <div class="stage">
+    <div class="app">
+      <div class="shell">
+        <aside class="rail" aria-hidden="true">
+          <div class="logo">SKILL RX</div>
+          <div class="nav">
+            <span class="cur">Topics</span><span>Beacons</span><span>Administration</span>
+            <span class="sub">Providers</span><span class="sub">Regions</span><span class="sub">Languages</span>
+            <span class="sub">Tags</span><span class="sub">Users</span><span class="sub">Import reports</span><span class="sub">Jobs</span>
+          </div>
+        </aside>
+        <div>
+          <div class="topbar" aria-hidden="true">☰ <span>SKILL RX</span></div>
+          <div class="page">
+            <div class="ph">
+              <div>
+                <div class="titlerow"><h2>Introduction to English</h2><span class="v v-a"><span class="pill">Active</span><span class="mk inline" style="margin-left:0">1</span></span></div>
+                <span class="v v-a"><p class="subt">Ministry of Health<span class="dot">·</span>English<span class="dot">·</span>Published November 2026<span class="mk inline">2</span></p></span>
+              </div>
+              <div class="acts"><span class="btn">Delete</span><span class="btn sec">Archive</span><span class="btn sec">Edit</span></div>
+            </div>
+            <p class="back">← Back to topics</p>
+
+            <!-- Today -->
+            <div class="v v-today">
+              <div class="grid2 stretch">
+                <div class="stack">
+                  <section class="surface"><div class="shead"><h3>About this topic</h3><span class="pill">Active</span></div><div class="sbody">Learn the basics of English</div></section>
+                  <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div>
+                    <ul class="docs">
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz">37 Bytes</span><span class="dl">Download</span></li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz">14 Bytes</span><span class="dl">Download</span></li>
+                    </ul>
+                  </section>
+                </div>
+                <section class="surface"><div class="shead"><h3>Details</h3></div><div class="sbody">
+                  <dl class="details stacked">
+                    <dt>Language</dt><dd>English</dd>
+                    <dt>Provider</dt><dd>Ministry of Health</dd>
+                    <dt>Published</dt><dd>November 2026</dd>
+                    <dt>UID</dt><dd class="mono wrapall">d290f1ee-6c54-4b01-90e6-d701748f0851</dd>
+                    <dt>Tags</dt><dd><div class="chips"><span class="chip">ladder</span><span class="chip">legoscript</span><span class="chip">ibm hascript</span></div></dd>
+                    <dt>Added</dt><dd>Nov 25, 2026</dd>
+                    <dt>Last updated</dt><dd>Nov 25, 2026</dd>
+                  </dl>
+                </div></section>
+              </div>
+            </div>
+
+            <!-- A: one column -->
+            <div class="v v-a">
+              <div class="one">
+                <section class="surface"><div class="shead"><h3>Description</h3></div><div class="sbody">Learn the basics of English</div></section>
+                <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div>
+                    <ul class="docs">
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz">37 Bytes</span><span class="dl">Download</span></li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz">14 Bytes</span><span class="dl">Download</span></li>
+                    </ul>
+                  </section>
+                <section class="surface"><div class="shead"><h3>Details</h3><span class="mk inline">3</span></div><div class="sbody">
+                  <dl class="details">
+                    <dt>Tags</dt><dd><div class="chips"><span class="chip">ladder</span><span class="chip">legoscript</span><span class="chip">ibm hascript</span></div></dd>
+                    <dt>UID</dt><dd class="mono wrapall">d290f1ee-6c54-4b01-90e6-d701748f0851</dd>
+                  </dl>
+                </div></section>
+                <p class="meta"><span>Added <b>Nov 25, 2026</b></span><span>Last updated <b>Nov 25, 2026</b></span><span>ID <b>7</b></span><span class="mk inline" style="margin-left: 0">4</span></p>
+              </div>
+              <span class="mk" style="right: 24px; top: 170px;">5</span>
+            </div>
+
+            <!-- B: two columns, a compact properties panel -->
+            <div class="v v-b">
+              <div class="grid2 top">
+                <div class="stack">
+                  <section class="surface"><div class="shead"><h3>Description</h3></div><div class="sbody">Learn the basics of English</div></section>
+                  <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div>
+                    <ul class="docs">
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz">37 Bytes</span><span class="dl">Download</span></li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz">14 Bytes</span><span class="dl">Download</span></li>
+                    </ul>
+                  </section>
+                  <p class="meta"><span>Added <b>Nov 25, 2026</b></span><span>Last updated <b>Nov 25, 2026</b></span><span>ID <b>7</b></span><span class="mk inline" style="margin-left: 0">4</span></p>
+                </div>
+                <section class="surface order-first"><div class="shead"><h3>Properties</h3><span class="mk inline">5</span></div><div class="sbody">
+                  <dl class="props">
+                    <dt>Status</dt><dd><span class="pill">Active</span><span class="mk inline">1</span></dd>
+                    <dt>Provider</dt><dd>Ministry of Health</dd>
+                    <dt>Language</dt><dd>English</dd>
+                    <dt>Published</dt><dd>November 2026</dd>
+                    <dt>Tags</dt><dd><div class="chips"><span class="chip">ladder</span><span class="chip">legoscript</span><span class="chip">ibm hascript</span></div></dd>
+                    <dt>UID</dt><dd class="mono wrapall">d290f1ee-6c54-4b01-90e6-d701748f0851</dd>
+                  </dl>
+                </div></section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <article class="note">
+      <h3><span class="n">1</span>Status sits with the title</h3>
+      <p>"Active" or "Archived" describes the whole topic, so it goes next to the name, as GitHub shows "Open" and Jira shows a status beside an issue's title. Today it's in the description card's header, where it reads as the description's status. With it gone, that card is just "Description", the field's name on the form.</p>
+      <p class="src">B puts it first in the properties panel instead.</p>
+    </article>
+    <article class="note">
+      <h3><span class="n">2</span>What identifies the topic goes under the title</h3>
+      <p>Provider, language and publication date are what people scan for first, so A gives them one line under the title, as the provider page does with its type. On a phone they're on the first screen; today they're under the documents, at the bottom.</p>
+      <p class="src">Same pattern as the provider page's subtitle.</p>
+    </article>
+    <article class="note">
+      <h3><span class="n">3</span>Details keeps the rest, labels beside values</h3>
+      <p>Tags and UID stay in Details, with labels to the left as on every other record page. The UID is searchable and is a column in the topics list, so it stays visible; at full width it fits on one line.</p>
+      <p class="src">Today: labels stacked over values in a narrow column.</p>
+    </article>
+    <article class="note">
+      <h3><span class="n">4</span>Added and last updated are the quiet line</h3>
+      <p>The same <code>shared/_record_meta</code> line as providers, users and beacons: "Added · Last updated · ID", dates in the viewer's time zone. Date only, like providers.</p>
+      <p class="src">design.md, "Record pages": row metadata is a quiet line, never a card.</p>
+    </article>
+    <article class="note">
+      <h3><span class="n">5</span>One column, or a real properties panel</h3>
+      <p><b>A</b>: one column at reading width, the rule the other record pages follow; with the identifying facts in the header, only tags and UID are left, not enough for a side column. <b>B</b>: keep two columns as a compact properties panel (GitHub, Linear, Jira), labels beside values, top-aligned so it doesn't stretch, and first on a phone.</p>
+      <p class="src">Polaris: a second column only for real secondary content.</p>
+    </article>
+  </div>
+
+  <div class="why">
+    <h2>Where it comes from</h2>
+    <p>The page is <code>topics/_topic.html.erb</code>, laid out on Nov 25 when the topics area moved to the design system (commit 428f41b). The old page listed these facts in a row under the documents; the redesign moved them into a right-hand card using the two-column grid (<code>.grid-2</code>, 2:1) with stacked labels (<code>details--stacked</code>), the usual "content plus sidebar" pattern. It was built before the record page rules existed; providers, users and beacons have since moved off it.</p>
+    <h2>Also noticed (not in this change unless you want it)</h2>
+    <ul>
+      <li>File sizes say "37 Bytes"; sentence case is "37 bytes" (Rails' default label).</li>
+      <li>On a phone, document names are cut off ("introduction-t…") because Download and the size take the row. They could wrap to two lines instead.</li>
+    </ul>
+  </div>
+</div>
+<script>
+  const root = document.getElementById("root");
+  document.querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => {
+    root.dataset[b.dataset.k] = b.dataset.v;
+    document.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  document.getElementById("marks").addEventListener("change", (e) => root.classList.toggle("no-marks", !e.target.checked));
+</script>
