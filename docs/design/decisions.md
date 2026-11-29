@@ -610,3 +610,31 @@ a new tab. Listed under "Not migrated" because restyling a gem's views means mai
 **Measured:** 528 examples, 0 failures; WCAG 0 on 46 pages; button audits 0 and 0 (175 buttons on
 52 screen visits). No sideways page scroll at 390px.
 
+
+## 2026-11-29: Topic page: one column, tags under the description, UID in the meta line
+
+**Asked:** "On the topics detail page, the detail card looks odd with all of that data stacked."
+From `previews/topic-page.html`, after a first round (A: one column with a Details card of tags and
+UID; B: a properties panel) where the Details card "does not look right": "go with option 1."
+
+**Where it came from:** the topics migration (428f41b, 2026-11-25) put seven facts in a right-hand
+card, labels stacked over values: language, provider, published, UID, tags, added, last updated.
+It was taller than the content beside it, broke the UID mid-string, and on a phone put provider and
+language below the documents. It predates the record page rules.
+
+**Decision (option 1):**
+- Status pill beside the title (`page_header`'s new `badge:`); provider, language and publication
+  date as the subtitle.
+- Tags as chips under the description, in the same card, unlabeled (GitHub's topics under About).
+- The UID in the meta line, monospace, with a Copy button (`copy` controller, announced through a
+  live region), as GitHub and Stripe show IDs. It's still searchable and a column on the list.
+- One column; the first card is "Description", the form field's name.
+
+**Not chosen:** tags under the title (busy on a phone), a Tags card (a card for one row of chips),
+a facts strip in place of the subtitle.
+
+**Labels in the meta line have no colon** ("Added Nov 25, 2026", "ID 7"), asked the same day.
+GitHub ("opened on"), Linear ("Created"), Stripe and Polaris write inline metadata without colons
+and set the label apart by weight and color instead: labels are 500-gray regular, values 700 medium.
+Colons are for a label and value on separate lines of a form or receipt, and the Microsoft and
+Material style guides drop them from UI labels.

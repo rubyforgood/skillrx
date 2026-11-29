@@ -312,6 +312,10 @@ The rule for every table (decided 2026-11-25, see decisions.md):
     time shows) and the `local-time` controller rewrites it in the browser, with the full date,
     time and zone in the tooltip. Preview: `previews/record-page.html`.
   - **Say a fact once:** what's under the name (a provider's type) isn't repeated in Details.
+  - **Topic page:** status pill beside the title (`page_header` `badge:`), provider · language ·
+    published as the subtitle, tags as unlabeled chips under the description, and the UID in the
+    meta line (`uid:`) with a Copy button. Preview: `previews/topic-page.html`.
+  - **No colons in the meta line:** labels are told apart by weight and color, not punctuation.
   - **A count links to what it counts** when there's a list for it: "13 topics" opens the topics
     list filtered to the provider, in any state, so the list matches the number.
 - **Confirming:** every `data-turbo-confirm` opens the app's own dialog (`shared/_confirm_dialog`,

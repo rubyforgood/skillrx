@@ -1,7 +1,12 @@
 <% content_for :title, @topic.title %>
 
 <div class="page">
-  <%= render "shared/page_header", title: @topic.title do %>
+  <%# Status beside the title; provider, language and publication date under it
+      (docs/design/design.md, "Record pages"). %>
+  <% status_pill = tag.rfg_status_pill(@topic.archived? ? "Archived" : "Active", tone: @topic.archived? ? "neutral" : "success") %>
+  <% subtitle = [ @topic.provider&.name, @topic.language&.name&.upcase_first,
+                  (@topic.published_at && "Published #{@topic.published_at.strftime("%B %Y")}") ].compact_blank.join(" · ") %>
+  <%= render "shared/page_header", title: @topic.title, subtitle: subtitle, badge: status_pill do %>
     <%# Record page: no primary. Delete first, Edit last (docs/design/design.md, "Buttons"). %>
     <% if Current.user.is_admin? %>
       <div id="delete_topic_<%= @topic.id %>" class="contents">
