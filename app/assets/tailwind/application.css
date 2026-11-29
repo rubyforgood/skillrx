@@ -297,7 +297,10 @@ nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; 
 .document { @apply flex items-center gap-3 border-b border-neutral-100 px-1 py-2.5 last:border-b-0; }
 .documents--list .document { @apply px-6; }
 .document svg { @apply size-5 shrink-0 text-neutral-500; }
-.document-name { @apply min-w-0 flex-1 truncate text-brand-700 underline-offset-2 hover:underline; }
+/* Names wrap rather than truncate: on a phone the size and Download take most of the row, and two
+   files can differ only at the end ("introduction-t…"). Breaks at hyphens first, anywhere if needed. */
+.document-name { @apply min-w-0 flex-1 text-brand-700 underline-offset-2 [overflow-wrap:anywhere] hover:underline; }
+.document > :not(.document-name):not(svg) { @apply shrink-0; }
 .dropzone { @apply flex cursor-pointer flex-col items-center gap-1 rounded-control border border-dashed border-neutral-500 bg-neutral-50 px-6 py-8 text-center hover:bg-neutral-100; }
 .dropzone svg { @apply size-7 text-neutral-500; }
 .dropzone-action { @apply font-semibold text-brand-700; }

@@ -37,6 +37,13 @@ describe "Topics", type: :request do
 
         expect(response.body).to include("logo_ruby_for_good.png")
       end
+
+      it "shows the file size in sentence case" do
+        topic.documents.first.blob.update!(byte_size: 37)
+        get topic_path(topic)
+
+        expect(response.body).to include("37 bytes")
+      end
     end
   end
 end

@@ -28,6 +28,15 @@
 #       enabled: "ON"
 
 en:
+  # File sizes in sentence case ("37 bytes", not Rails' "37 Bytes"). KB, MB and GB stay as they are:
+  # they're abbreviations.
+  number:
+    human:
+      storage_units:
+        units:
+          byte:
+            one: "byte"
+            other: "bytes"
   helpers:
     submit:
       create: "Create %{model}"
