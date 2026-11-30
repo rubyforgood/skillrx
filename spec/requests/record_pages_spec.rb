@@ -93,4 +93,20 @@ RSpec.describe "Record pages", type: :request do
       expect(page).to have_css("section[aria-labelledby=import-summary] .details dt", text: "Topics created")
     end
   end
+
+  describe "lists" do
+    it "links each provider's regions" do
+      provider = create(:provider)
+      region = create(:region)
+      provider.regions << region
+      get providers_path
+      expect(page).to have_css(".chip a[href='#{region_path(region)}']", text: region.name)
+    end
+
+    it "links each beacon's region" do
+      beacon = create(:beacon)
+      get beacons_path
+      expect(page).to have_css(".row-meta a[href='#{region_path(beacon.region)}']", text: beacon.region.name)
+    end
+  end
 end

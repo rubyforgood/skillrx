@@ -315,6 +315,9 @@ The rule for every table (decided 2026-11-25, see decisions.md):
     and offers only Regenerate.
   - **Related records are listed, not just counted**, when the page can't link to a list that
     matches the count: a region lists its beacons with their status.
+  - **A region is a link wherever it's named:** provider page and list chips, the beacon page,
+    and the beacons list's secondary line (`.row-meta a`: gray, underlined on hover, so the row's
+    name stays the main link).
   - **Row metadata is a quiet line, never a card:** `shared/_record_meta` renders "Added · Last
     updated · ID" in 13px gray under the content, as GitHub, Linear and Notion show "created" and
     "edited". It was a "Record" card on the right, stretched to the height of the left column.

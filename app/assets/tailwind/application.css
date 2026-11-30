@@ -214,6 +214,9 @@ nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; 
 .row-title { @apply font-semibold text-brand-700 underline-offset-2 hover:underline; }
 .row-title:focus-visible { @apply rounded-sm outline-2 outline-offset-2 outline-brand-600; }
 .row-meta { @apply mt-1 text-[13px] text-neutral-500; }
+/* A link in a row's secondary line (a beacon's region): gray like the line, underlined on hover,
+   so the row's name stays the main link, as GitHub does in its lists. */
+.row-meta a { @apply text-neutral-700 underline-offset-2 hover:text-brand-700 hover:underline; }
 .clamp-2 { @apply line-clamp-2 max-w-[38ch] text-neutral-700; }
 
 .table-foot { @apply flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 px-4 py-3; }

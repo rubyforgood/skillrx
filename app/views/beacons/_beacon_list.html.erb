@@ -18,7 +18,7 @@
             <tr>
               <th scope="row">
                 <%= link_to beacon.name, beacon_path(beacon), class: "row-title" %>
-                <div class="row-meta"><%= beacon.region_name %> · <%= beacon.language_name.upcase_first %></div>
+                <div class="row-meta"><%= link_to beacon.region_name, region_path(beacon.region) %> · <%= beacon.language_name.upcase_first %></div>
               </th>
               <td><%= beacon_status_pill(beacon) %></td>
               <td class="numeric">

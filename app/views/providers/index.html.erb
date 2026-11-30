@@ -29,7 +29,7 @@
                 <td><% if provider.file_name_prefix.present? %><code class="uid"><%= provider.file_name_prefix %></code><% else %><span class="muted">None</span><% end %></td>
                 <td>
                   <% if provider.regions.any? %>
-                    <ul class="chips"><% provider.regions.each do |region| %><li class="chip"><%= region.name %></li><% end %></ul>
+                    <ul class="chips"><% provider.regions.each do |region| %><li class="chip"><%= link_to region.name, region_path(region) %></li><% end %></ul>
                   <% else %><span class="muted">None</span><% end %>
                 </td>
                 <td class="actions-col">
