@@ -36,24 +36,23 @@
     <section class="surface" aria-labelledby="import-errors">
       <div class="surface-head"><h2 id="import-errors">Errors</h2><span class="muted text-sm"><%= pluralize(@import_errors.size, "error") %></span></div>
       <% if @import_errors.any? %>
-        <rfg-table>
-          <table class="data-table">
-            <caption class="sr-only">Errors in import #<%= @import_report.id %></caption>
-            <thead><tr><th scope="col">Problem</th><th scope="col">File</th><th scope="col">Topic</th></tr></thead>
-            <tbody>
-              <% @import_errors.each do |error| %>
-                <tr>
-                  <th scope="row">
-                    <span class="font-semibold"><%= error.error_type.humanize %></span>
-                    <% if error.error_message.present? %><div class="row-meta"><%= error.error_message %></div><% end %>
-                  </th>
-                  <td><% if error.file_name.present? %><code class="uid"><%= error.file_name %></code><% else %><span class="muted">—</span><% end %></td>
-                  <td><% if error.topic_id && (topic = Topic.find_by(id: error.topic_id)) %><%= link_to topic.title, topic_path(topic) %><% else %><span class="muted">—</span><% end %></td>
-                </tr>
+        <%# A list, not a table: one column at every width, so long file names and messages wrap
+            inside the card instead of pushing columns out of it on a phone (decisions.md, 2026-11-30). %>
+        <ul class="import-errors">
+          <% @import_errors.each do |error| %>
+            <% topic = Topic.find_by(id: error.topic_id) if error.topic_id %>
+            <li>
+              <p class="import-error-type"><%= error.error_type.humanize %></p>
+              <% if error.error_message.present? %><p class="import-error-message"><%= error.error_message %></p><% end %>
+              <% if error.file_name.present? || topic %>
+                <dl class="import-error-facts">
+                  <% if error.file_name.present? %><div><dt>File</dt><dd><code><%= error.file_name %></code></dd></div><% end %>
+                  <% if topic %><div><dt>Topic</dt><dd><%= link_to topic.title, topic_path(topic) %></dd></div><% end %>
+                </dl>
               <% end %>
-            </tbody>
-          </table>
-        </rfg-table>
+            </li>
+          <% end %>
+        </ul>
       <% else %>
         <div class="surface-body"><p class="muted m-0">No errors.</p></div>
       <% end %>

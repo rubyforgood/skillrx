@@ -92,6 +92,14 @@ RSpec.describe "Record pages", type: :request do
       expect(page.all(".facts dt").map(&:text)).to eq(%w[Created Started Finished])
       expect(page).to have_css("section[aria-labelledby=import-summary] .details dt", text: "Topics created")
     end
+
+    it "lists errors in one column, not a table" do
+      report.import_errors.create!(error_type: "missing_file", file_name: "a-very-long-file-name-" * 4 + ".pdf", error_message: "File listed in the CSV was not found in the upload")
+      get import_report_path(report)
+      expect(page).to have_no_css("section[aria-labelledby=import-errors] table")
+      expect(page).to have_css(".import-errors li .import-error-type", text: "Missing file")
+      expect(page).to have_css(".import-error-facts code", text: "a-very-long-file-name-")
+    end
   end
 
   describe "lists" do

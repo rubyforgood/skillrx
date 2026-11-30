@@ -309,6 +309,9 @@ The rule for every table (decided 2026-11-25, see decisions.md):
   - **Status goes beside the name** (`page_header` `badge:`): topics, beacons, import reports.
   - **Facts are labels beside values** (`.details`). Facts that read in sequence (an import's
     created, started, finished) sit side by side in `.facts`, stacked on a phone.
+  - **Lists inside a record page are one column too:** an import's errors are a list (type, message,
+    then file and topic), not a three-column table that ran out of the card on a phone. Long file
+    names and messages wrap.
   - **Credentials are one row** (`.key-row`): the masked key and a one-line note on the left, the
     actions on the right, the main action last (Revoke key, ghost-danger, then Regenerate key,
     secondary), as Stripe lists API keys and GitHub lists deploy keys. A revoked key says when,

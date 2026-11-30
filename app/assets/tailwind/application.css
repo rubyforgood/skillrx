@@ -285,6 +285,20 @@ nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; 
 .facts { @apply m-0 grid gap-x-6 gap-y-3 sm:grid-cols-3; }
 .facts dt { @apply text-[13px] text-neutral-500; }
 .facts dd { @apply m-0 mt-0.5 text-neutral-900; }
+/* An import's errors: one column, each error its type, message, then file and topic. Long file
+   names and messages wrap inside the card. */
+.import-errors { @apply m-0 list-none p-0; }
+.import-errors li { @apply border-b border-neutral-100 px-6 py-3.5 last:border-b-0; }
+.import-error-type { @apply m-0 font-semibold text-neutral-900; }
+.import-error-message { @apply m-0 mt-0.5 text-[13px] text-neutral-500 [overflow-wrap:anywhere]; }
+.import-error-facts { @apply m-0 mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[13px]; }
+.import-error-facts div { @apply flex min-w-0 gap-1.5; }
+.import-error-facts dt { @apply text-neutral-500; }
+.import-error-facts dd { @apply m-0 min-w-0 [overflow-wrap:anywhere]; }
+.import-error-facts code { @apply font-mono text-[12px] text-neutral-700; }
+.import-error-facts a { @apply font-medium text-brand-700 underline-offset-2 hover:underline; }
+/* Summary values can be JSON (lists of files); they wrap rather than run past the card. */
+.details dd code { @apply [overflow-wrap:anywhere]; }
 .record-meta code { @apply break-all font-mono text-[12px] font-medium text-neutral-700; }
 .record-meta-copy { @apply ml-1 cursor-pointer border-0 bg-transparent p-0 text-[12px] font-medium text-brand-700 hover:underline; }
 .topic-tags { @apply mt-4 border-t border-neutral-200 pt-4; }
