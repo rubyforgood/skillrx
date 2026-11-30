@@ -59,3 +59,4 @@ signed in, plus 5 signed out). Exit 1: **4 distinct violations, 83 elements.**
 | `22f4854` | Beacon page: the region links to its page, as a provider's regions do. 544 examples, 0 failures. |
 | `821d7c9` | Providers and beacons lists: regions link to their pages (chips; the beacon row's gray secondary line, underlined on hover). 546 examples, 0 failures; WCAG, button and button-rules audits 0. |
 | `3278963` | Import reports (page and list): times in the viewer's time zone with the zone shown ("2:21 PM ET"; "GMT+3" where a zone has no short name). Browser tests in Los Angeles and Nairobi. 548 examples, 0 failures; WCAG 0. |
+| `15fddf8` | User and beacon meta lines show the zone with the time ("11:21 AM PT", "GMT+3"), like import reports; date-only lines unchanged. 548 examples, 0 failures. |
