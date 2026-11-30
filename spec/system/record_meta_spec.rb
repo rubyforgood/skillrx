@@ -17,7 +17,7 @@ RSpec.describe "Record meta line", type: :system do
     wait_and_visit user_path(user)
 
     meta = find(".record-meta")
-    expect(meta).to have_text("Added Nov 25, 2026 at 2:21 PM")
+    expect(meta).to have_text("Added Nov 25, 2026 at 2:21 PM ET")
     expect(meta).to have_no_text("UTC")
     expect(meta.first("time")[:title]).to eq("November 25, 2026 at 2:21 PM EST")
   end

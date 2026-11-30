@@ -3,14 +3,15 @@
     not the record, so they don't get a card of their own (decisions.md, 2026-11-27).
     Locals: record; added_label ("Added" unless given, e.g. "Provisioned"); with_time (false unless
     given: users and beacons show the time of day, because sign-ups and syncs happen within a day).
-    Times render in UTC and the local-time controller rewrites them in the viewer's time zone.
+    Times render in UTC and the local-time controller rewrites them in the viewer's time zone; when
+    the time of day shows, so does the zone ("at 3:04 PM ET"), as on import reports.
     uid (optional): an external identifier, shown in monospace with a Copy button (topics). %>
 <% added_label = local_assigns.fetch(:added_label, "Added") %>
 <% with_time = local_assigns.fetch(:with_time, false) %>
 <% format = with_time ? "%b %-d, %Y at %-l:%M %p UTC" : "%b %-d, %Y" %>
 <p class="record-meta">
-  <span><%= added_label %> <time datetime="<%= record.created_at.utc.iso8601 %>" data-controller="local-time" data-local-time-with-time-value="<%= with_time %>"><%= record.created_at.utc.strftime(format) %></time></span>
-  <span>Last updated <time datetime="<%= record.updated_at.utc.iso8601 %>" data-controller="local-time" data-local-time-with-time-value="<%= with_time %>"><%= record.updated_at.utc.strftime(format) %></time></span>
+  <span><%= added_label %> <time datetime="<%= record.created_at.utc.iso8601 %>" data-controller="local-time" data-local-time-with-time-value="<%= with_time %>" data-local-time-show-zone-value="<%= with_time %>"><%= record.created_at.utc.strftime(format) %></time></span>
+  <span>Last updated <time datetime="<%= record.updated_at.utc.iso8601 %>" data-controller="local-time" data-local-time-with-time-value="<%= with_time %>" data-local-time-show-zone-value="<%= with_time %>"><%= record.updated_at.utc.strftime(format) %></time></span>
   <span>ID <b><%= record.id %></b></span>
   <% if local_assigns[:uid].present? %>
     <span data-controller="copy">UID <code data-copy-target="source"><%= uid %></code><button type="button" class="record-meta-copy" data-copy-target="button" data-action="copy#copy" aria-label="Copy UID">Copy</button><span class="sr-only" aria-live="polite" data-copy-target="status"></span></span>
