@@ -42,7 +42,7 @@
       <div class="surface-body">
         <dl class="details">
           <dt>Language</dt><dd><%= @beacon.language_name.upcase_first %></dd>
-          <dt>Region</dt><dd><%= @beacon.region_name %></dd>
+          <dt>Region</dt><dd><%= link_to @beacon.region_name, region_path(@beacon.region) %></dd>
           <dt>Providers</dt>
           <dd>
             <% if @beacon.providers.any? %>

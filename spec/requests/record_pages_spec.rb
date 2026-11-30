@@ -30,6 +30,10 @@ RSpec.describe "Record pages", type: :request do
       expect(page).to have_css(".key-row .button-ghost-danger", text: "Revoke key")
     end
 
+    it "links to the beacon's region" do
+      expect(page).to have_link(beacon.region.name, href: region_path(beacon.region))
+    end
+
     context "when the key is revoked" do
       let(:beacon) { create(:beacon, :revoked) }
 
