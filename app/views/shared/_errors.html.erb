@@ -2,7 +2,9 @@
     validation errors"): announced at once, listing every problem; each field also shows its own. %>
 <% if errors.any? %>
   <div class="error-summary" role="alert" tabindex="-1">
-    <h2>Fix <%= errors.count == 1 ? "this problem" : "these #{errors.count} problems" %> to save the <%= resource_name.underscore.humanize(capitalize: false) %></h2>
+    <%# "There is a problem", as GOV.UK, the W3C design system and our design system's error summary
+        say it: the same on every form, no count, no record name. The list says what to fix. %>
+    <h2>There is a problem</h2>
     <ul>
       <% errors.each do |error| %>
         <li><%= error %></li>

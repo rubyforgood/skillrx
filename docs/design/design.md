@@ -276,8 +276,16 @@ The rule for every table (decided 2026-11-25, see decisions.md):
 - **Layout:** a white panel (`.surface`) holding `.form-card` sections, each with an `h2`; two-column
   `.form-grid` for short fields; actions in `.form-actions` at the bottom: the primary button first,
   then Cancel.
-- **Errors:** `shared/_errors`, at the top of the form, `role="alert"`: "Fix these 2 problems to save
-  the topic" and the list; each field shows its own message too.
+- **Errors:** three things, every time, on every form:
+  1. **The summary** (`shared/_errors`), at the top, `role="alert"`: the heading **"There is a
+     problem"** (GOV.UK, the W3C design system and our design system's error summary; no count, no
+     record name) and a bulleted list of every message, in the form's order.
+  2. **A red outline** on each invalid control (`.form-field--invalid`): text fields, selects, Tom
+     Select fields, checkbox lists and the file drop zone.
+  3. **The message at the field**, under the control, with the "!" glyph (`.form-error`), tied to it
+     with `aria-describedby`.
+  A failed save renders with status 422 (`:unprocessable_content`): with 200, Turbo ignores the
+  response and none of this appears.
 - <a id="error-messages"></a>**Error messages** (`config/locales/en.yml`) say what to do, in the
   form's own words, as GOV.UK and the US Web Design System advise: "Enter a title", not Rails'
   "Title can't be blank". The rules:

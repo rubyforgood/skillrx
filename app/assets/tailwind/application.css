@@ -239,7 +239,9 @@ nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; 
 .form-optional { @apply font-normal text-neutral-500; }
 .form-error { @apply mt-1.5 mb-0 flex gap-1.5 text-sm text-neutral-700; }
 .form-error::before { content: "!"; @apply inline-flex size-4 shrink-0 translate-y-0.5 items-center justify-center rounded-full bg-danger text-[11px] font-bold text-white; }
-.form-field--invalid :is(.form-input, .form-select, .form-textarea) { @apply border-danger; }
+/* Every invalid control gets the red outline: text, select and textarea, a Tom Select field, a
+   checkbox list and the file drop zone. */
+.form-field--invalid :is(.form-input, .form-select, .form-textarea, .ts-control, .checklist, .dropzone) { @apply border-danger; }
 
 .form-card { @apply flex flex-col gap-6 p-6; }
 .form-section { @apply flex flex-col gap-5 border-t border-neutral-200 pt-6 first:border-t-0 first:pt-0; }

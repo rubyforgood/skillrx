@@ -42,6 +42,9 @@
 class Beacon < ApplicationRecord
   SYNC_STATUSES = %w[synced syncing outdated error].freeze
 
+  # Name first: validations run in declaration order, and the error summary lists them in that
+  # order, which should match the form (name, then language and region).
+  validates :name, presence: true
   belongs_to :language
   belongs_to :region
 
@@ -56,7 +59,6 @@ class Beacon < ApplicationRecord
 
   enum :sync_status, SYNC_STATUSES.index_with(&:itself)
 
-  validates :name, presence: true
   validates :api_key_digest, presence: true, uniqueness: true
   validates :api_key_prefix, presence: true
 

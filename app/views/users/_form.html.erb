@@ -55,8 +55,8 @@
         <p class="muted m-0">No providers yet.</p>
         <%= form.hidden_field :provider_ids, multiple: true, value: "" %>
       <% end %>
-      <p class="form-help-text mt-2 mb-0">Not listed? <%= link_to "Add a provider", new_provider_path, target: "_blank", rel: "noopener" %> (opens in a new tab).</p>
       <% if provider_errors.any? %><p id="user_provider_ids_error" class="form-error"><%= provider_errors.to_sentence %></p><% end %>
+      <p class="form-help-text mt-2 mb-0">Not listed? <%= link_to "Add a provider", new_provider_path, target: "_blank", rel: "noopener" %> (opens in a new tab).</p>
     </fieldset>
   </div>
 
