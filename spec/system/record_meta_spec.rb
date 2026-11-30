@@ -29,4 +29,23 @@ RSpec.describe "Record meta line", type: :system do
 
     expect(find(".record-meta")).to have_text("Added Nov 26, 2026")
   end
+
+  it "shows import times in the viewer's time zone, with the zone" do
+    report = ImportReport.create!(import_type: "topics_csv", status: :completed,
+                                  started_at: Time.utc(2026, 11, 25, 19, 21), completed_at: Time.utc(2026, 11, 25, 19, 24))
+    emulate_time_zone("America/Los_Angeles")
+    wait_and_visit import_report_path(report)
+
+    expect(page).to have_css(".facts", text: "Nov 25, 2026 at 11:21 AM PT")
+    expect(page).to have_css(".facts", text: "Nov 25, 2026 at 11:24 AM PT")
+    expect(page).to have_no_text("UTC")
+  end
+
+  it "uses the offset where a zone has no short name" do
+    report = ImportReport.create!(import_type: "topics_csv", status: :completed, started_at: Time.utc(2026, 11, 25, 19, 21))
+    emulate_time_zone("Africa/Nairobi")
+    wait_and_visit import_report_path(report)
+
+    expect(page).to have_css(".facts", text: "Nov 25, 2026 at 10:21 PM GMT+3")
+  end
 end

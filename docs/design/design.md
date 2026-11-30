@@ -330,6 +330,10 @@ The rule for every table (decided 2026-11-25, see decisions.md):
   - **Topic page:** status pill beside the title (`page_header` `badge:`), provider · language ·
     published as the subtitle, tags as unlabeled chips under the description, and the UID in the
     meta line (`uid:`) with a Copy button. Preview: `previews/topic-page.html`.
+  - **Import times show the zone** ("Nov 25, 2026 at 2:21 PM ET"; `import_time`, `local-time`
+    with `show-zone`), on the report and the list: they're compared with when someone ran the
+    import. US zones use the generic abbreviation (ET, PT, CT, MT), which doesn't change with
+    daylight saving; zones without a short name show the offset ("GMT+3" in Kenya).
   - **No colons in the meta line:** labels are told apart by weight and color, not punctuation.
   - **File names wrap, never truncate** (`.document-name`): two files can differ only at the end.
     Sizes are sentence case ("37 bytes"; KB and MB are abbreviations), set in `en.yml`.
