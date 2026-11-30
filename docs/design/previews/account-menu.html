@@ -70,7 +70,9 @@
   .acct-btn { height: 64px; flex: none; width: 100%; border: 0; border-top: 1px solid var(--n-200); background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; cursor: pointer; text-align: left; }
   .acct-btn:hover, .acct-btn[aria-expanded="true"] { background: var(--n-50); }
   .acct-btn:focus-visible { outline-offset: -2px; }
-  .updown { width: 16px; height: 16px; color: var(--n-500); flex: none; }
+  /* One chevron (.shell-account-chevron): points up to the menu above, turns down while it is open */
+  .chev { width: 16px; height: 16px; color: var(--n-500); flex: none; transition: rotate 150ms; }
+  .acct-btn[aria-expanded="true"] .chev { rotate: 180deg; }
 
   /* Menus. Before: 0.1.8, a bare button in a 16px-radius panel. Shipped: 0.1.9 items, 8px radius. */
   .menu { position: absolute; z-index: 5; background: #fff; border: 1px solid var(--n-200); border-radius: var(--radius); box-shadow: 0 20px 25px -5px rgb(15 23 42 / .1), 0 8px 10px -6px rgb(15 23 42 / .1); padding: 4px 0; min-width: 192px; }
@@ -128,7 +130,7 @@
     <label><input type="checkbox" id="marks" checked> Numbered markers</label>
   </div>
 
-  <h1 class="doc">Account menu <span class="status">Shipped 2026-11-27</span></h1>
+  <h1 class="doc">Account menu <span class="status">Shipped 2026-11-27, chevron updated 2026-11-30</span></h1>
   <p class="lede">Where SkillRx shows who's signed in, and how they sign out. The account stays at the bottom of the rail, on a phone too, inside the drawer. The whole row opens the menu, and the menu says whose account it is. Both menus start open; click the account to close and reopen them, or switch to Before to compare.</p>
 
   <div class="stages">
@@ -166,7 +168,7 @@
           <button class="acct-btn shipped-only" type="button" aria-haspopup="menu" aria-expanded="true" aria-controls="m-desk" data-menu="m-desk">
             <span class="avatar" aria-hidden="true">AD</span>
             <span class="who"><span class="email">admin@mail.com</span><span class="role">Administrator</span></span>
-            <svg class="updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
           </button>
           <div class="menu shipped shipped-only" id="m-desk" role="menu" aria-label="Account">
             <div class="menu-head">
@@ -235,7 +237,7 @@
           <button class="acct-btn shipped-only" type="button" aria-haspopup="menu" aria-expanded="true" aria-controls="m-phone" data-menu="m-phone">
             <span class="avatar" aria-hidden="true">AD</span>
             <span class="who"><span class="email">admin@mail.com</span><span class="role">Administrator</span></span>
-            <svg class="updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
           </button>
           <div class="menu shipped shipped-only" id="m-phone" role="menu" aria-label="Account">
             <div class="menu-head">
@@ -254,8 +256,8 @@
   <div class="recs">
     <article class="rec">
       <h3><span class="n">1</span>The whole row opens the menu</h3>
-      <p>Click the avatar, email or role, not a 28px ⋯. The ⌃⌄ icon says "this opens a menu about you"; ⋯ usually means "more actions for this item". The row turns gray on hover and while the menu is open.</p>
-      <p class="seen">As in Slack, Discord, VS Code and most sidebar admin layouts.</p>
+      <p>Click the avatar, email or role, not a 28px ⋯. A single chevron points up, toward where the menu opens, and turns down while it is open; ⋯ usually means "more actions for this item". The row turns gray on hover and while the menu is open.</p>
+      <p class="seen">As in Slack, Discord, VS Code and most sidebar admin layouts. The first version used an up-and-down icon, which read as two chevrons and as a select, so it changed to one chevron on 2026-11-30.</p>
     </article>
     <article class="rec">
       <h3><span class="n">2</span>The menu says whose account it is</h3>
