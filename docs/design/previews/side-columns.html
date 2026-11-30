@@ -1,0 +1,231 @@
+<title>SkillRx side columns</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: a sticky chooser (Today / A / B, Desktop / Phone), then a topic's record page in the
+     SkillRx shell, then numbered notes keyed to markers and a short "where it applies" list. Single
+     light look on purpose: it previews SkillRx, which is light only. Values are SkillRx's tokens:
+     logo blue, slate neutrals, 16px surfaces, 8px controls. */
+  :root {
+    --brand-50: #eef6fb; --brand-100: #d5e8f4; --brand-600: #055889; --brand-700: #044a72;
+    --n-50: #f8fafc; --n-100: #f1f5f9; --n-200: #e2e8f0; --n-300: #cbd5e1; --n-500: #64748b; --n-700: #334155; --n-900: #0f172a;
+    --mark: #e11d48;
+    --font: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--n-900); background: var(--n-100); font-size: 14px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-block: 0 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+
+  .chooser { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--n-900); color: #fff; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 24px; padding: 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--n-900); }
+  .chooser .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chooser b { font-weight: 600; margin-right: 4px; }
+  .chooser button { background: #374151; color: #fff; border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  .chooser button[aria-pressed="true"] { background: #fff; color: var(--n-900); font-weight: 600; }
+  .chooser label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  h1.doc { font-size: 26px; margin: 8px 0 6px; text-wrap: balance; }
+  .lede { color: var(--n-700); max-width: 74ch; line-height: 1.55; margin: 0 0 20px; }
+
+  .stage { display: flex; justify-content: center; }
+  .app { width: 100%; max-width: 1180px; background: var(--n-50); border: 1px solid var(--n-200); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgb(15 23 42 / .08); container-type: inline-size; }
+  [data-device="phone"] .app { max-width: 390px; }
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 560px; }
+  @container (max-width: 700px) { .shell { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } .topbar { display: flex !important; } }
+  .topbar { display: none; height: 56px; align-items: center; gap: 12px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--n-200); font-weight: 800; color: var(--brand-600); }
+  .rail { background: #fff; border-right: 1px solid var(--n-200); }
+  .logo { height: 60px; display: flex; align-items: center; padding: 0 18px; border-bottom: 1px solid var(--n-200); font-weight: 800; color: var(--brand-600); letter-spacing: .02em; }
+  .nav { padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+  .nav span { padding: 8px 10px; border-radius: 8px; color: var(--n-700); font-weight: 500; }
+  .nav .sub { padding-left: 24px; font-size: 14px; font-weight: 400; }
+  .nav .cur { background: var(--brand-50); color: var(--brand-700); font-weight: 600; }
+
+  .page { padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; min-width: 0; position: relative; }
+  @container (max-width: 700px) { .page { padding: 20px 16px 32px; } }
+  .ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 16px; }
+  .ph h2 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
+  .ph .subt { margin: 4px 0 0; color: var(--n-500); font-size: 15px; }
+  .acts { display: flex; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; font-weight: 500; background: none; color: var(--n-700); }
+  .btn.sec { border-color: var(--n-500); background: #fff; color: var(--n-900); }
+  .back { margin: -8px 0 0; font-size: 14px; color: var(--brand-700); }
+
+  .grid2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .grid2.top { align-items: start; }
+  @container (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+  .stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .one { max-width: 760px; display: flex; flex-direction: column; gap: 20px; }
+  .surface { background: #fff; border: 1px solid var(--n-200); border-radius: 16px; box-shadow: 0 1px 2px rgb(15 23 42 / .05); min-width: 0; }
+  .shead { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--n-200); }
+  .shead h3 { margin: 0; font-size: 15px; }
+  .shead .cnt { font-size: 13px; color: var(--n-500); }
+  .sbody { padding: 20px 24px; }
+  dl.details { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px 24px; align-items: baseline; }
+  @container (max-width: 700px) { dl.details { grid-template-columns: minmax(0, 1fr); gap: 4px; } dl.details dd { margin-bottom: 12px; } }
+  dl.details dt { color: var(--n-500); font-size: 14px; }
+  dl.details dd { margin: 0; font-size: 15px; }
+  dl.stacked { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  dl.stacked dd { margin-bottom: 14px; }
+  .muted { color: var(--n-500); }
+  .chip { display: inline-block; background: var(--n-100); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+  a.lnk { color: var(--brand-700); text-decoration: none; font-weight: 500; }
+  a.lnk:hover { text-decoration: underline; }
+  .people { list-style: none; margin: 0; padding: 8px 0; }
+  .people li { display: flex; align-items: center; gap: 10px; padding: 8px 24px; }
+  .av { width: 28px; height: 28px; border-radius: 999px; background: var(--brand-100); color: var(--brand-700); display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; }
+  .meta { margin: 0; font-size: 13px; color: var(--n-500); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .meta b { font-weight: 500; color: var(--n-700); }
+
+  .mk { position: absolute; z-index: 3; width: 22px; height: 22px; border-radius: 999px; background: var(--mark); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
+  .mk.inline { position: static; display: inline-grid; vertical-align: middle; margin-left: 8px; }
+  .no-marks .mk { display: none; }
+  .v { display: none; }
+  [data-view="today"] .v-today, [data-view="a"] .v-a, [data-view="b"] .v-b { display: contents; }
+  .pg { display: none; }
+  [data-page="beacon"] .pg-beacon, [data-page="region"] .pg-region, [data-page="tag"] .pg-tag, [data-page="import"] .pg-import { display: contents; }
+  [data-page]:not([data-page="beacon"]) .only-beacon { display: none; }
+
+  .notes { margin-top: 28px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .note { background: #fff; border: 1px solid var(--n-200); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .note h3 { margin: 0; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+  .note h3 .n { width: 22px; height: 22px; border-radius: 999px; background: var(--mark); color: #fff; font-size: 12px; display: grid; place-items: center; flex: none; }
+  .note p { margin: 0; line-height: 1.55; color: var(--n-700); }
+  .note .src { font-size: 13px; color: var(--n-500); }
+  .why { margin-top: 28px; max-width: 78ch; line-height: 1.6; color: var(--n-700); }
+  .why h2 { font-size: 18px; color: var(--n-900); margin: 0 0 8px; }
+  .why p, .why ul { margin: 0 0 12px; }
+  .why code { font-size: 13px; background: #fff; border: 1px solid var(--n-200); border-radius: 4px; padding: 0 4px; }
+  .rec-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #166534; background: #e8f5ee; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+  .pill { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: #e8f5ee; color: #166534; font-size: 12px; font-weight: 600; }
+  .titlerow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .subt .dot { margin: 0 6px; color: var(--n-300); }
+  .docs { list-style: none; margin: 0; padding: 0; }
+  .docs li { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--n-200); min-width: 0; }
+  .docs li:first-child { border-top: 0; }
+  .docs svg { width: 18px; height: 18px; color: var(--n-500); flex: none; }
+  .docs .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .docs .sz { font-size: 13px; color: var(--n-500); flex: none; }
+  .docs .dl { font-size: 13px; font-weight: 500; color: var(--n-700); flex: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .wrapall { word-break: break-all; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .props { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px 12px; margin: 0; align-items: baseline; }
+  .props dt { color: var(--n-500); font-size: 13px; }
+  .props dd { margin: 0; font-size: 14px; min-width: 0; }
+  .order-first { order: -1; }
+  @container (min-width: 901px) { .order-first { order: 0; } }
+  .grid2.top > .stack, .grid2.top > section { align-self: start; }
+  .stretch { align-items: stretch; }
+  .tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--n-200); }
+  .hdrtags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .chip.lk { background: var(--brand-50); color: var(--brand-700); font-weight: 500; }
+  .meta .mono { color: var(--n-700); font-weight: 500; word-break: break-all; }
+  .copy { font-size: 12px; font-weight: 500; color: var(--brand-700); margin-left: 4px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+  .facts div { min-width: 0; }
+  .facts dt { font-size: 12px; color: var(--n-500); margin-bottom: 4px; }
+  .facts dd { margin: 0; }
+  /* Shipped document row: size under the name on a phone, icon and Download on the first line. */
+  .docs li { align-items: flex-start; }
+  .docs li > svg { margin-top: 3px; }
+  .docs .nm { line-height: 24px; }
+  .docs .dl, .docs .sz { line-height: 24px; }
+  .docs .nm.wr { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+  .docs .namecol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .docs .namecol .sz2 { font-size: 13px; color: var(--n-500); line-height: 20px; }
+  @container (min-width: 701px) { .docs .namecol { flex-direction: row; align-items: baseline; gap: 12px; } .docs .namecol .nm { flex: 1; } }
+  .v-today .docs li { align-items: center; }
+  .v-today .docs li > svg { margin-top: 0; }
+  .keyrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+  .keyrow .k { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .keyrow .k code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; }
+  .keyrow .k small { color: var(--n-500); font-size: 13px; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn.dgr { color: #be123c; }
+  .pill.neutral { background: var(--n-100); color: var(--n-700); }
+  .people li .muted { font-size: 13px; }
+  .people li .grow { flex: 1; }
+  .hint { margin: 8px 0 0; font-size: 13px; color: var(--n-500); }
+  .facts3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; margin: 0; }
+  @container (max-width: 700px) { .facts3 { grid-template-columns: minmax(0, 1fr); } }
+  .facts3 dt { font-size: 13px; color: var(--n-500); margin-bottom: 2px; }
+  .facts3 dd { margin: 0; }
+  table.audit { border-collapse: collapse; width: 100%; background: #fff; border: 1px solid var(--n-200); font-size: 14px; }
+  table.audit th, table.audit td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--n-200); vertical-align: top; }
+  table.audit thead th { border-top: 0; background: var(--n-50); font-size: 13px; color: var(--n-500); font-weight: 600; }
+  .auditwrap { overflow-x: auto; margin-top: 12px; border-radius: 12px; }
+  .note.hide { display: none; }
+</style>
+
+<div class="wrap" id="root" data-page="beacon" data-view="a" data-device="desktop">
+  <div class="chooser" role="toolbar" aria-label="Preview options">
+    <div class="grp" role="group" aria-label="Page"><b>Page</b>
+      <button type="button" data-k="page" data-v="beacon" aria-pressed="true">Beacon</button>
+      <button type="button" data-k="page" data-v="region" aria-pressed="false">Region</button>
+      <button type="button" data-k="page" data-v="tag" aria-pressed="false">Tag</button>
+      <button type="button" data-k="page" data-v="import" aria-pressed="false">Import report</button></div>
+    <div class="grp" role="group" aria-label="Version"><b>Show</b>
+      <button type="button" data-k="view" data-v="today" aria-pressed="false">Today</button>
+      <button type="button" data-k="view" data-v="a" aria-pressed="true">A: one column (recommended)</button>
+      <button type="button" data-k="view" data-v="b" aria-pressed="false" class="only-beacon">B: keep the key column</button></div>
+    <div class="grp" role="group" aria-label="Width"><b>Width</b>
+      <button type="button" data-k="device" data-v="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-k="device" data-v="phone" aria-pressed="false">Phone</button></div>
+    <label><input type="checkbox" id="marks" checked> Numbered markers</label>
+  </div>
+
+  <h1 class="doc">Side columns on record pages</h1>
+  <p class="lede">The beacon page puts its API key in a card on the right, with "Key" stacked over a shortened key and two buttons under it, beside a column more than twice as tall. Three more pages (region, tag, import report) have the same kind of right-hand card of stacked facts. All four come from one layout used when the app moved to the design system on Nov 25. The provider, user and topic pages have since moved to one column; these four haven't. Choose a page above; Today shows what's there now.</p>
+
+  <div class="stage">
+    <span class="pg pg-beacon"><div class="app"><div class="shell"><aside class="rail" aria-hidden="true"><div class="logo">SKILL RX</div><div class="nav"><span class="">Topics</span><span class="cur">Beacons</span><span class="">Administration</span><span class="sub ">Providers</span><span class="sub ">Regions</span><span class="sub ">Languages</span><span class="sub ">Tags</span><span class="sub ">Users</span><span class="sub ">Import reports</span><span class="sub ">Jobs</span></div></aside><div><div class="topbar" aria-hidden="true">☰ <span>SKILL RX</span></div><div class="page"><div class="ph"><div><span class="v v-today"><div class="titlerow"><h2>Kisumu district hospital</h2></div></span><span class="v v-a"><div class="titlerow"><h2>Kisumu district hospital</h2><span class="pill ">Synced</span><span class="mk inline">1</span></div></span><span class="v v-b"><div class="titlerow"><h2>Kisumu district hospital</h2><span class="pill ">Synced</span><span class="mk inline">1</span></div></span></div><div class="acts"><span class="btn sec">Edit</span></div></div><p class="back">← Back to beacons</p><div class="v v-today"><div class="grid2 top"><div class="stack"><section class="surface"><div class="shead"><h3>Status</h3><span class="pill ">Synced</span></div><div class="sbody"><dl class="details"><dt>Last seen</dt><dd>5 days ago</dd><dt>Last synced</dt><dd>5 days ago</dd><dt>Content version</dt><dd>4 <span class="muted">(latest is 4)</span></dd></dl></div></section><section class="surface"><div class="shead"><h3>Content on this beacon</h3><span class="cnt">0 topics, 0 files</span></div><div class="sbody"><dl class="details"><dt>Language</dt><dd>English</dd><dt>Region</dt><dd>Northeast</dd><dt>Providers</dt><dd><span class="chip">Community health clinic</span></dd><dt>Topics</dt><dd><span class="muted">None. This beacon has no content until topics are added.</span></dd></dl></div></section><p class="meta"><span>Provisioned <b>Nov 25, 2026 at 2:21 PM</b></span><span>Last updated <b>Nov 25, 2026 at 2:21 PM</b></span><span>ID <b>1</b></span></p></div><div class="stack"><section class="surface"><div class="shead"><h3>API key</h3></div><div class="sbody"><dl class="details stacked"><dt>Key</dt><dd><span class="mono">28c93008…</span></dd></dl><div style="height:14px"></div><div class="btnrow"><span class="btn sec">Regenerate key</span><span class="btn dgr">Revoke key</span></div></div></section></div></div></div><div class="v v-a"><div class="one"><section class="surface"><div class="shead"><h3>Sync<span class="mk inline">2</span></h3></div><div class="sbody"><dl class="details"><dt>Last seen</dt><dd>5 days ago</dd><dt>Last synced</dt><dd>5 days ago</dd><dt>Content version</dt><dd>4 <span class="muted">(latest is 4)</span></dd></dl></div></section><section class="surface"><div class="shead"><h3>Content on this beacon</h3><span class="cnt">0 topics, 0 files</span></div><div class="sbody"><dl class="details"><dt>Language</dt><dd>English</dd><dt>Region</dt><dd>Northeast</dd><dt>Providers</dt><dd><span class="chip">Community health clinic</span></dd><dt>Topics</dt><dd><span class="muted">None. This beacon has no content until topics are added.</span></dd></dl></div></section><section class="surface"><div class="shead"><h3>API key<span class="mk inline">3</span></h3></div><div class="sbody"><div class="keyrow"><div class="k"><code>28c93008••••••••</code><small>The full key is shown only once, when it&#39;s created or regenerated.</small></div><div class="btnrow"><span class="btn sec">Regenerate key</span><span class="btn dgr">Revoke key</span></div></div></div></section><p class="meta"><span>Provisioned <b>Nov 25, 2026 at 2:21 PM</b></span><span>Last updated <b>Nov 25, 2026 at 2:21 PM</b></span><span>ID <b>1</b></span></p></div><span class="mk" style="right:24px;top:150px">4</span></div><div class="v v-b"><div class="grid2 top"><div class="stack"><section class="surface"><div class="shead"><h3>Sync<span class="mk inline">2</span></h3></div><div class="sbody"><dl class="details"><dt>Last seen</dt><dd>5 days ago</dd><dt>Last synced</dt><dd>5 days ago</dd><dt>Content version</dt><dd>4 <span class="muted">(latest is 4)</span></dd></dl></div></section><section class="surface"><div class="shead"><h3>Content on this beacon</h3><span class="cnt">0 topics, 0 files</span></div><div class="sbody"><dl class="details"><dt>Language</dt><dd>English</dd><dt>Region</dt><dd>Northeast</dd><dt>Providers</dt><dd><span class="chip">Community health clinic</span></dd><dt>Topics</dt><dd><span class="muted">None. This beacon has no content until topics are added.</span></dd></dl></div></section><p class="meta"><span>Provisioned <b>Nov 25, 2026 at 2:21 PM</b></span><span>Last updated <b>Nov 25, 2026 at 2:21 PM</b></span><span>ID <b>1</b></span></p></div><div class="stack"><section class="surface"><div class="shead"><h3>API key<span class="mk inline">3</span></h3></div><div class="sbody"><div class="keyrow"><div class="k"><code>28c93008••••••••</code><small>Shown in full only once.</small></div></div><div style="height:14px"></div><div class="btnrow"><span class="btn sec">Regenerate key</span><span class="btn dgr">Revoke key</span></div></div></section></div></div><span class="mk" style="right:24px;top:150px">4</span></div></div></div></div></div></span>
+    <span class="pg pg-region"><div class="app"><div class="shell"><aside class="rail" aria-hidden="true"><div class="logo">SKILL RX</div><div class="nav"><span class="">Topics</span><span class="">Beacons</span><span class="">Administration</span><span class="sub ">Providers</span><span class="sub cur">Regions</span><span class="sub ">Languages</span><span class="sub ">Tags</span><span class="sub ">Users</span><span class="sub ">Import reports</span><span class="sub ">Jobs</span></div></aside><div><div class="topbar" aria-hidden="true">☰ <span>SKILL RX</span></div><div class="page"><div class="ph"><div><span class="v v-today"><div class="titlerow"><h2>Northeast</h2></div></span><span class="v v-a"><div class="titlerow"><h2>Northeast</h2></div></span><span class="v v-b"><div class="titlerow"><h2>Northeast</h2></div></span></div><div class="acts"><span class="btn">Delete</span><span class="btn sec">Edit</span></div></div><p class="back">← Back to regions</p><div class="v v-today"><div class="grid2 stretch"><section class="surface"><div class="shead"><h3>Providers</h3><span class="cnt">1 provider</span></div><ul class="people"><li><a class="lnk" href="#" onclick="return false">Community health clinic</a><span class="muted">ngo</span></li></ul></section><section class="surface"><div class="shead"><h3>Details</h3></div><div class="sbody"><dl class="details stacked"><dt>Beacons</dt><dd><a class="lnk" href="#" onclick="return false">2 beacons</a></dd><dt>Added</dt><dd>Nov 24, 2026</dd><dt>Last updated</dt><dd>Nov 24, 2026</dd></dl></div></section></div></div><div class="v v-a"><div class="one"><section class="surface"><div class="shead"><h3>Providers</h3><span class="cnt">1 provider</span></div><ul class="people"><li><a class="lnk" href="#" onclick="return false">Community health clinic</a><span class="muted">ngo</span></li></ul></section><section class="surface"><div class="shead"><h3>Beacons<span class="mk inline">5</span></h3><span class="cnt">2 beacons</span></div><ul class="people"><li><a class="lnk grow" href="#" onclick="return false">Kisumu district hospital</a><span class="pill ">Synced</span></li><li><a class="lnk grow" href="#" onclick="return false">Training center laptop</a><span class="pill neutral">Never synced</span></li></ul></section><p class="meta"><span>Added <b>Nov 24, 2026</b></span><span>Last updated <b>Nov 24, 2026</b></span><span>ID <b>1</b></span></p></div></div><div class="v v-b"><div class="one"><section class="surface"><div class="shead"><h3>Providers</h3><span class="cnt">1 provider</span></div><ul class="people"><li><a class="lnk" href="#" onclick="return false">Community health clinic</a><span class="muted">ngo</span></li></ul></section><section class="surface"><div class="shead"><h3>Beacons<span class="mk inline">5</span></h3><span class="cnt">2 beacons</span></div><ul class="people"><li><a class="lnk grow" href="#" onclick="return false">Kisumu district hospital</a><span class="pill ">Synced</span></li><li><a class="lnk grow" href="#" onclick="return false">Training center laptop</a><span class="pill neutral">Never synced</span></li></ul></section><p class="meta"><span>Added <b>Nov 24, 2026</b></span><span>Last updated <b>Nov 24, 2026</b></span><span>ID <b>1</b></span></p></div></div></div></div></div></div></span>
+    <span class="pg pg-tag"><div class="app"><div class="shell"><aside class="rail" aria-hidden="true"><div class="logo">SKILL RX</div><div class="nav"><span class="">Topics</span><span class="">Beacons</span><span class="">Administration</span><span class="sub ">Providers</span><span class="sub ">Regions</span><span class="sub ">Languages</span><span class="sub cur">Tags</span><span class="sub ">Users</span><span class="sub ">Import reports</span><span class="sub ">Jobs</span></div></aside><div><div class="topbar" aria-hidden="true">☰ <span>SKILL RX</span></div><div class="page"><div class="ph"><div><span class="v v-today"><div class="titlerow"><h2>ladder</h2></div></span><span class="v v-a"><div class="titlerow"><h2>ladder</h2></div></span><span class="v v-b"><div class="titlerow"><h2>ladder</h2></div></span></div><div class="acts"><span class="btn">Delete</span><span class="btn sec">Edit</span></div></div><p class="back">← Back to tags</p><div class="v v-today"><div class="grid2 stretch"><section class="surface"><div class="shead"><h3>Topics with this tag</h3><span class="cnt">1 topic</span></div><ul class="people"><li><a class="lnk" href="#" onclick="return false">Introduction to English</a></li></ul></section><section class="surface"><div class="shead"><h3>Details</h3></div><div class="sbody"><dl class="details stacked"><dt>Used on</dt><dd>1 topic</dd><dt>Cognates</dt><dd><div class="chips"><span class="chip">legoscript</span></div><p class="hint">Tagging a topic with this tag also adds these.</p></dd></dl></div></section></div></div><div class="v v-a"><div class="one"><section class="surface"><div class="shead"><h3>Cognates<span class="mk inline">6</span></h3></div><div class="sbody"><div class="chips"><span class="chip">legoscript</span></div><p class="hint">Tagging a topic with this tag also adds these.</p></div></section><section class="surface"><div class="shead"><h3>Topics with this tag</h3><span class="cnt">1 topic</span></div><ul class="people"><li><a class="lnk" href="#" onclick="return false">Introduction to English</a></li></ul></section><p class="meta"><span>Added <b>Nov 24, 2026</b></span><span>Last updated <b>Nov 24, 2026</b></span><span>ID <b>13</b></span></p></div></div><div class="v v-b"><div class="one"><section class="surface"><div class="shead"><h3>Cognates<span class="mk inline">6</span></h3></div><div class="sbody"><div class="chips"><span class="chip">legoscript</span></div><p class="hint">Tagging a topic with this tag also adds these.</p></div></section><section class="surface"><div class="shead"><h3>Topics with this tag</h3><span class="cnt">1 topic</span></div><ul class="people"><li><a class="lnk" href="#" onclick="return false">Introduction to English</a></li></ul></section><p class="meta"><span>Added <b>Nov 24, 2026</b></span><span>Last updated <b>Nov 24, 2026</b></span><span>ID <b>13</b></span></p></div></div></div></div></div></div></span>
+    <span class="pg pg-import"><div class="app"><div class="shell"><aside class="rail" aria-hidden="true"><div class="logo">SKILL RX</div><div class="nav"><span class="">Topics</span><span class="">Beacons</span><span class="">Administration</span><span class="sub ">Providers</span><span class="sub ">Regions</span><span class="sub ">Languages</span><span class="sub ">Tags</span><span class="sub ">Users</span><span class="sub cur">Import reports</span><span class="sub ">Jobs</span></div></aside><div><div class="topbar" aria-hidden="true">☰ <span>SKILL RX</span></div><div class="page"><div class="ph"><div><span class="v v-today"><div class="titlerow"><h2>Import #3</h2></div><p class="subt">Documents zip</p></span><span class="v v-a"><div class="titlerow"><h2>Import #3</h2><span class="pill neutral">Pending</span><span class="mk inline">1</span></div><p class="subt">Documents zip</p></span><span class="v v-b"><div class="titlerow"><h2>Import #3</h2><span class="pill neutral">Pending</span><span class="mk inline">1</span></div><p class="subt">Documents zip</p></span></div><div class="acts"></div></div><p class="back">← Back to import reports</p><div class="v v-today"><div class="grid2 stretch"><section class="surface"><div class="shead"><h3>Errors</h3><span class="cnt">0 errors</span></div><div class="sbody"><span class="muted">No errors.</span></div></section><section class="surface"><div class="shead"><h3>Status</h3><span class="pill neutral">Pending</span></div><div class="sbody"><dl class="details stacked"><dt>Started</dt><dd><span class="muted">Not started</span></dd><dt>Finished</dt><dd><span class="muted">Not finished</span></dd><dt>Created</dt><dd>Nov 25, 2026 at 7:21 PM</dd></dl></div></section></div></div><div class="v v-a"><div class="one"><section class="surface"><div class="shead"><h3>Timing<span class="mk inline">7</span></h3></div><div class="sbody"><dl class="facts3"><div><dt>Created</dt><dd>Nov 25, 2026 at 7:21 PM</dd></div><div><dt>Started</dt><dd class="muted">Not started</dd></div><div><dt>Finished</dt><dd class="muted">Not finished</dd></div></dl></div></section><section class="surface"><div class="shead"><h3>Errors<span class="mk inline">8</span></h3><span class="cnt">0 errors</span></div><div class="sbody"><span class="muted">No errors.</span></div></section></div></div><div class="v v-b"><div class="one"><section class="surface"><div class="shead"><h3>Timing<span class="mk inline">7</span></h3></div><div class="sbody"><dl class="facts3"><div><dt>Created</dt><dd>Nov 25, 2026 at 7:21 PM</dd></div><div><dt>Started</dt><dd class="muted">Not started</dd></div><div><dt>Finished</dt><dd class="muted">Not finished</dd></div></dl></div></section><section class="surface"><div class="shead"><h3>Errors<span class="mk inline">8</span></h3><span class="cnt">0 errors</span></div><div class="sbody"><span class="muted">No errors.</span></div></section></div></div></div></div></div></div></span>
+  </div>
+
+  <div class="notes" id="notes"><article class="note pg-note" data-for="beacon"><h3><span class="n">1</span>Status beside the name</h3><p>As on the topic page: the beacon's state (Synced, Needs update, Error, Revoked…) sits next to its name, where people look first. The first card is then about syncing, so it's called "Sync".</p></article><article class="note pg-note" data-for="beacon"><h3><span class="n">2</span>Sync keeps its facts</h3><p>Last seen, last synced and content version stay, labels beside values. A sync error still shows here, in red.</p></article><article class="note pg-note" data-for="beacon"><h3><span class="n">3</span>The API key is one row</h3><p>The masked key on the left, Regenerate and Revoke on the right, and a one-line reminder under the key. That's how Stripe lists API keys and GitHub lists deploy keys: a row per key, not a "Key" label stacked over the value. A revoked key shows a "Revoked Nov 25, 2026" pill and no Revoke button.</p></article><article class="note pg-note" data-for="beacon"><h3><span class="n">4</span>One column (A) or keep the side column (B)</h3><p>With the status in the header, the key card is the only thing on the right, and it's short: 215px beside a 546px column. A puts everything in one column at reading width, as the provider, user and topic pages do, with the key after the content since it changes rarely. B keeps the key apart, which some people like for credentials, at the cost of a mostly empty right side.</p></article><article class="note pg-note" data-for="region"><h3><span class="n">5</span>Beacons are listed, not counted</h3><p>"2 beacons" linked to the whole beacon list (all 5), which can't be filtered by region, so the number and the page didn't match. A Beacons card lists the region's beacons with their status, like the Providers card. Added and last updated go to the quiet line.</p></article><article class="note pg-note" data-for="tag"><h3><span class="n">6</span>Cognates get a card; "Used on" goes</h3><p>"Used on 1 topic" repeated the count in the topics card's header. Cognates, with what they do, move to a card above the topics, since they change how the tag behaves. Dates go to the quiet line; tags didn't show them before.</p></article><article class="note pg-note" data-for="import"><h3><span class="n">1</span>Status beside the name</h3><p>Pending, Running, Completed or Failed sits next to "Import #3", as on beacons and topics.</p></article><article class="note pg-note" data-for="import"><h3><span class="n">7</span>Timing reads left to right</h3><p>Created, started and finished are a sequence, so they sit side by side in one row (stacked on a phone), not down a narrow column.</p></article><article class="note pg-note" data-for="import"><h3><span class="n">8</span>Errors get the full width</h3><p>The errors table has three columns (problem, file, topic) and file names are long; at two-thirds width it wraps. One column gives it the page's width. When an import has a summary, it's a card with labels beside values, between Timing and Errors.</p></article></div>
+
+  <div class="why">
+    <h2>Where it comes from</h2>
+    <p>The Nov 25 migration gave every record page the same frame: a 2:1 grid (<code>.grid-2</code>) with the main content on the left and a "Details", "Status" or "API key" card on the right, its labels stacked over values (<code>.details--stacked</code>) because the column is narrow. That's the "main content plus sidebar" pattern Stripe, Linear and GitHub use. It works there because the sidebar is a long, consistent list of properties beside a long main column. Here the sidebars hold one to three facts beside short columns, so they read as a separate, half-empty card. Shopify Polaris says the same: use a second column only for real secondary content.</p>
+    <p>On Nov 27 I kept the beacon's two columns because the API key seemed like real secondary content. Once the status moves to the header, the key card is the only thing left on the right, and it's short. A single row in the main column, the way Stripe and GitHub show keys, works better.</p>
+    <h2>Audit: every record page</h2>
+    <div class="auditwrap"><table class="audit">
+<thead><tr><th scope="col">Page</th><th scope="col">Today</th><th scope="col">Recommendation</th><th scope="col">State</th></tr></thead><tbody>
+<tr><th scope="row">Topic</th><td>One column</td><td>—</td><td>Done Nov 29–30</td></tr>
+<tr><th scope="row">Provider</th><td>One column</td><td>—</td><td>Done Nov 27</td></tr>
+<tr><th scope="row">User</th><td>One column</td><td>—</td><td>Done Nov 27</td></tr>
+<tr><th scope="row">Beacon</th><td>Side column: API key card, "Key" stacked over the value</td><td>A: one column, status by the name, key as one row</td><td>This review</td></tr>
+<tr><th scope="row">Region</th><td>Side "Details" card, stacked: beacon count (links to all beacons), added, last updated</td><td>One column, a Beacons card listing them, dates in the quiet line</td><td>This review</td></tr>
+<tr><th scope="row">Tag</th><td>Side "Details" card, stacked: "Used on" (repeats the count), cognates</td><td>One column, a Cognates card, dates in the quiet line</td><td>This review</td></tr>
+<tr><th scope="row">Import report</th><td>Side "Status" card, stacked: started, finished, created, summary; errors table squeezed</td><td>One column, status by the name, timing in a row, errors full width</td><td>This review</td></tr>
+<tr><th scope="row">Language</th><td>No detail page (list and form only)</td><td>—</td><td>Not affected</td></tr>
+</tbody></table></div>
+    <h2>The rule, for design.md</h2>
+    <ul>
+      <li>Record pages are one column at reading width. A side column needs a long, consistent property list; no SkillRx page has one today, so <code>.grid-2</code> and <code>.details--stacked</code> would be removed once these four move.</li>
+      <li>Status goes beside the name; facts use labels beside values; a count lists or links to what it counts, and links only when the page it opens matches the number; dates go in the quiet line.</li>
+    </ul>
+  </div>
+</div>
+<script>
+  const root = document.getElementById("root");
+  document.querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => {
+    root.dataset[b.dataset.k] = b.dataset.v;
+    document.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  document.getElementById("marks").addEventListener("change", (e) => root.classList.toggle("no-marks", !e.target.checked));
+
+  // Show only the current page's notes; B exists only for the beacon.
+  const syncNotes = () => document.querySelectorAll(".pg-note").forEach((n) => n.classList.toggle("hide", n.dataset.for !== root.dataset.page));
+  document.querySelectorAll('[data-k="page"]').forEach((b) => b.addEventListener("click", () => {
+    syncNotes();
+    if (root.dataset.page !== "beacon" && root.dataset.view === "b") document.querySelector('[data-k="view"][data-v="a"]').click();
+  }));
+  syncNotes();
+</script>
