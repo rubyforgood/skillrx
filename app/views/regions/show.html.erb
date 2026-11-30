@@ -8,7 +8,9 @@
   <% end %>
   <p class="back-link"><%= link_to "Back to regions", regions_path %></p>
 
-  <div class="grid-2">
+  <%# One column (docs/design/design.md, "Record pages"). The region's beacons are listed, not
+      counted: the beacons list can't filter by region, so a "2 beacons" link opened all of them. %>
+  <div class="record-column">
     <section class="surface" aria-labelledby="region-providers">
       <div class="surface-head"><h2 id="region-providers">Providers</h2><span class="muted text-sm"><%= pluralize(@region.providers.count, "provider") %></span></div>
       <% if @region.providers.any? %>
@@ -22,15 +24,20 @@
       <% end %>
     </section>
 
-    <section class="surface" aria-labelledby="region-record">
-      <div class="surface-head"><h2 id="region-record">Details</h2></div>
-      <div class="surface-body">
-        <dl class="details details--stacked">
-          <dt>Beacons</dt><dd><%= link_to pluralize(@region.beacons.count, "beacon"), beacons_path %></dd>
-          <dt>Added</dt><dd><%= @region.created_at.strftime("%b %-d, %Y") %></dd>
-          <dt>Last updated</dt><dd><%= @region.updated_at.strftime("%b %-d, %Y") %></dd>
-        </dl>
-      </div>
+    <% beacons = @region.beacons.order(:name) %>
+    <section class="surface" aria-labelledby="region-beacons">
+      <div class="surface-head"><h2 id="region-beacons">Beacons</h2><span class="muted text-sm"><%= pluralize(beacons.size, "beacon") %></span></div>
+      <% if beacons.any? %>
+        <ul class="people">
+          <% beacons.each do |beacon| %>
+            <li><%= link_to beacon.name, beacon_path(beacon), class: "flex-1" %><%= beacon_status_pill(beacon) %></li>
+          <% end %>
+        </ul>
+      <% else %>
+        <div class="surface-body"><p class="muted m-0">None yet. A beacon is added to a region when it's provisioned.</p></div>
+      <% end %>
     </section>
+
+    <%= render "shared/record_meta", record: @region %>
   </div>
 </div>

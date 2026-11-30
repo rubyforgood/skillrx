@@ -268,17 +268,23 @@ nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; 
 .chip { @apply inline-flex items-center rounded-pill bg-neutral-100 px-2.5 py-0.5 text-sm text-neutral-700; }
 .chip a { @apply text-neutral-700 no-underline hover:underline; }
 .muted { @apply text-neutral-500; }
-.stack { @apply flex flex-col gap-5; }
-/* A record page with no secondary content: one column at reading width. */
+/* Record pages are one column at reading width (design.md, "Record pages"). */
 .record-column { @apply flex max-w-3xl flex-col gap-5; }
 /* Row metadata: one quiet line under the content (shared/_record_meta). */
 .record-meta { @apply m-0 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-neutral-500; }
 .record-meta :is(time, b) { @apply font-medium text-neutral-700; }
+/* API key: the masked key and a note on the left, the actions on the right; wraps on a phone. */
+.key-row { @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-3; }
+.key-row-key { @apply min-w-0; }
+.key-row-key code { @apply font-mono text-[15px] text-neutral-900; }
+.key-row-key p { @apply m-0 mt-0.5 text-[13px] text-neutral-500; }
+/* A row of short facts that read in sequence (an import's created, started, finished). */
+.facts { @apply m-0 grid gap-x-6 gap-y-3 sm:grid-cols-3; }
+.facts dt { @apply text-[13px] text-neutral-500; }
+.facts dd { @apply m-0 mt-0.5 text-neutral-900; }
 .record-meta code { @apply break-all font-mono text-[12px] font-medium text-neutral-700; }
 .record-meta-copy { @apply ml-1 cursor-pointer border-0 bg-transparent p-0 text-[12px] font-medium text-brand-700 hover:underline; }
 .topic-tags { @apply mt-4 border-t border-neutral-200 pt-4; }
-.grid-2 { @apply grid gap-5 lg:grid-cols-[2fr_1fr]; }
-.grid-2 > * { @apply min-w-0; }
 
 .confirm-dialog { @apply m-auto w-full max-w-md rounded-surface border border-neutral-200 bg-white p-0 shadow-overlay; }
 .confirm-dialog::backdrop { @apply bg-neutral-900/40; }
@@ -290,8 +296,6 @@ nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; 
 .back-link { @apply -mt-3 m-0 text-sm; }
 .back-link a { @apply text-brand-700 underline-offset-2 hover:underline; }
 .back-link a::before { content: "← "; }
-.details--stacked { @apply gap-y-1 sm:grid-cols-1; }
-.details--stacked dd { @apply mb-3 last:mb-0; }
 .documents { @apply m-0 flex list-none flex-col p-0; }
 .documents:empty { @apply hidden; }
 /* Icon and action sit on the name's first line, in every row, however far the name wraps

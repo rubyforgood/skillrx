@@ -650,3 +650,27 @@ Download (or Remove) button sit on the name's first line in every row. Centering
 one- and two-line rows, but Material and Apple top-align from three lines, and rows here run from
 one to four, so first-line alignment keeps every row the same. Not chosen: B, Download as an icon
 (saves less room, easier to miss).
+
+## 2026-11-30: Every record page is one column
+
+**Asked:** "On the beacons detail page, the API card looks odd with all of that data stacked,
+where is that coming from and why is it in a separate card on the right … also audit the rest of
+the app for this layout." From `previews/side-columns.html`: "the layout of the buttons in the API
+card does not look right, shouldn't the primary CTA be on the right? also the styling of the
+destructive button does not look right. go ahead with your recommendation for all pages and add the
+rule to design.md."
+
+**Where it came from:** the Nov 25 migration gave every record page a 2:1 grid with a narrow right
+card, labels stacked over values. Providers, users and topics moved off it on Nov 27–29; beacons,
+regions, tags and import reports still had it. On Nov 27 I kept the beacon's two columns because
+the API key seemed like real secondary content; with the status in the header, the key card was
+the only thing on the right, 215px tall beside 546px.
+
+**Decision:** all four are one column. Beacon: status beside the name, a "Sync" card, the API key
+as one row with Revoke key then Regenerate key (main action last, on the right; Revoke is the
+app's ghost-danger, neutral at rest, red on hover, as `design.md` "Buttons" says. The preview drew
+it red at rest, which was wrong). Region: a Beacons card listing its beacons with status, replacing
+a "2 beacons" link that opened all beacons. Tag: a Cognates card; "Used on" dropped (it repeated the
+topics card's count). Import report: status beside the title, timing in a row, errors at full
+width. `.grid-2`, `.details--stacked` and `.stack` are removed. Option B for the beacon (keep the key
+column) was not chosen.

@@ -1,7 +1,7 @@
 <% content_for :title, @beacon.name %>
 
 <div class="page">
-  <%= render "shared/page_header", title: @beacon.name do %>
+  <%= render "shared/page_header", title: @beacon.name, badge: beacon_status_pill(@beacon) do %>
     <%= link_to "Edit", edit_beacon_path(@beacon), class: "button button-secondary", data: { turbo: false } %>
   <% end %>
   <p class="back-link"><%= link_to "Back to beacons", beacons_path %></p>
@@ -18,68 +18,70 @@
     </section>
   <% end %>
 
-  <div class="grid-2">
-    <div class="stack">
-      <section class="surface" aria-labelledby="beacon-status">
-        <div class="surface-head"><h2 id="beacon-status">Status</h2><%= beacon_status_pill(@beacon) %></div>
-        <div class="surface-body">
-          <dl class="details">
-            <dt>Last seen</dt><dd><%= time_ago_or_never(@beacon.last_seen_at) %></dd>
-            <dt>Last synced</dt><dd><%= time_ago_or_never(@beacon.last_sync_at) %></dd>
-            <dt>Content version</dt>
-            <dd><%= @beacon.reported_manifest_version.presence || "None reported" %> <span class="muted">(latest is <%= @beacon.manifest_version %>)</span></dd>
-            <% if @beacon.last_sync_error.present? %>
-              <dt>Last error</dt><dd class="text-danger"><%= @beacon.last_sync_error %></dd>
-            <% end %>
-          </dl>
-        </div>
-      </section>
+  <%# One column (docs/design/design.md, "Record pages"): status beside the name, then sync, content,
+      and the API key as one row, the way Stripe lists API keys (decisions.md, 2026-11-30). %>
+  <div class="record-column">
+    <section class="surface" aria-labelledby="beacon-sync">
+      <div class="surface-head"><h2 id="beacon-sync">Sync</h2></div>
+      <div class="surface-body">
+        <dl class="details">
+          <dt>Last seen</dt><dd><%= time_ago_or_never(@beacon.last_seen_at) %></dd>
+          <dt>Last synced</dt><dd><%= time_ago_or_never(@beacon.last_sync_at) %></dd>
+          <dt>Content version</dt>
+          <dd><%= @beacon.reported_manifest_version.presence || "None reported" %> <span class="muted">(latest is <%= @beacon.manifest_version %>)</span></dd>
+          <% if @beacon.last_sync_error.present? %>
+            <dt>Last error</dt><dd class="text-danger"><%= @beacon.last_sync_error %></dd>
+          <% end %>
+        </dl>
+      </div>
+    </section>
 
-      <section class="surface" aria-labelledby="beacon-content">
-        <div class="surface-head"><h2 id="beacon-content">Content on this beacon</h2>
-          <span class="muted text-sm"><%= pluralize(@beacon.document_count, "topic") %>, <%= pluralize(@beacon.file_count, "file") %></span></div>
-        <div class="surface-body">
-          <dl class="details">
-            <dt>Language</dt><dd><%= @beacon.language_name.upcase_first %></dd>
-            <dt>Region</dt><dd><%= @beacon.region_name %></dd>
-            <dt>Providers</dt>
-            <dd>
-              <% if @beacon.providers.any? %>
-                <ul class="chips"><% @beacon.providers.each do |provider| %><li class="chip"><%= provider.name %></li><% end %></ul>
-              <% else %><span class="muted">None</span><% end %>
-            </dd>
-            <dt>Topics</dt>
-            <dd>
-              <% if @beacon.topics.any? %>
-                <ul class="chips"><% @beacon.topics.each do |topic| %><li class="chip"><%= link_to topic.title, topic_path(topic) %></li><% end %></ul>
-              <% else %><span class="muted">None. This beacon has no content until topics are added.</span><% end %>
-            </dd>
-          </dl>
-        </div>
-      </section>
-      <%= render "shared/record_meta", record: @beacon, added_label: "Provisioned", with_time: true %>
-    </div>
+    <section class="surface" aria-labelledby="beacon-content">
+      <div class="surface-head"><h2 id="beacon-content">Content on this beacon</h2>
+        <span class="muted text-sm"><%= pluralize(@beacon.document_count, "topic") %>, <%= pluralize(@beacon.file_count, "file") %></span></div>
+      <div class="surface-body">
+        <dl class="details">
+          <dt>Language</dt><dd><%= @beacon.language_name.upcase_first %></dd>
+          <dt>Region</dt><dd><%= @beacon.region_name %></dd>
+          <dt>Providers</dt>
+          <dd>
+            <% if @beacon.providers.any? %>
+              <ul class="chips"><% @beacon.providers.each do |provider| %><li class="chip"><%= provider.name %></li><% end %></ul>
+            <% else %><span class="muted">None</span><% end %>
+          </dd>
+          <dt>Topics</dt>
+          <dd>
+            <% if @beacon.topics.any? %>
+              <ul class="chips"><% @beacon.topics.each do |topic| %><li class="chip"><%= link_to topic.title, topic_path(topic) %></li><% end %></ul>
+            <% else %><span class="muted">None. This beacon has no content until topics are added.</span><% end %>
+          </dd>
+        </dl>
+      </div>
+    </section>
 
-    <div class="stack">
-      <section class="surface" aria-labelledby="beacon-key">
-        <div class="surface-head"><h2 id="beacon-key">API key</h2></div>
-        <div class="surface-body stack">
-          <dl class="details details--stacked">
-            <dt>Key</dt><dd class="font-mono"><%= @beacon.api_key_prefix %>…</dd>
-            <% if @beacon.revoked? %>
-              <dt>Revoked</dt><dd><%= @beacon.revoked_at.strftime("%b %-d, %Y") %></dd>
-            <% end %>
-          </dl>
-          <div class="button-row">
-            <%= button_to "Regenerate key", regenerate_key_beacon_path(@beacon), method: :post, class: "button button-secondary", form_class: "contents",
-                  data: { turbo_confirm: "The current key stops working at once. The beacon won't sync until it has the new key.", confirm_button: "Regenerate key" } %>
-            <% unless @beacon.revoked? %>
-              <%= button_to "Revoke key", revoke_key_beacon_path(@beacon), method: :post, class: "button button-ghost-danger", form_class: "contents",
-                    data: { turbo_confirm: "The beacon stops syncing at once and can't get new content until you regenerate a key.", confirm_button: "Revoke key" } %>
-            <% end %>
-          </div>
+    <section class="surface" aria-labelledby="beacon-key">
+      <div class="surface-head"><h2 id="beacon-key">API key</h2></div>
+      <div class="surface-body key-row">
+        <div class="key-row-key">
+          <code><%= @beacon.api_key_prefix %><span aria-hidden="true">••••••••</span><span class="sr-only"> (start of the key)</span></code>
+          <% if @beacon.revoked? %>
+            <p>Revoked <%= @beacon.revoked_at.strftime("%b %-d, %Y") %>. Regenerate a key to start syncing again.</p>
+          <% else %>
+            <p>The full key is shown only once, when it's created or regenerated.</p>
+          <% end %>
         </div>
-      </section>
-    </div>
+        <%# Destructive first, the main action last, on the right (design.md, "Buttons"). %>
+        <div class="button-row">
+          <% unless @beacon.revoked? %>
+            <%= button_to "Revoke key", revoke_key_beacon_path(@beacon), method: :post, class: "button button-ghost-danger", form_class: "contents",
+                  data: { turbo_confirm: "The beacon stops syncing at once and can't get new content until you regenerate a key.", confirm_button: "Revoke key" } %>
+          <% end %>
+          <%= button_to "Regenerate key", regenerate_key_beacon_path(@beacon), method: :post, class: "button button-secondary", form_class: "contents",
+                data: { turbo_confirm: "The current key stops working at once. The beacon won't sync until it has the new key.", confirm_button: "Regenerate key" } %>
+        </div>
+      </div>
+    </section>
+
+    <%= render "shared/record_meta", record: @beacon, added_label: "Provisioned", with_time: true %>
   </div>
 </div>

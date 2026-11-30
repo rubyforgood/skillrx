@@ -9,23 +9,23 @@
   <% end %>
   <p class="back-link"><%= link_to "Back to tags", tags_path %></p>
 
-  <div class="grid-2">
-    <%= render "taggings" %>
-
-    <section class="surface" aria-labelledby="tag-details">
-      <div class="surface-head"><h2 id="tag-details">Details</h2></div>
+  <%# One column (docs/design/design.md, "Record pages"). Cognates first: they change what tagging
+      with this tag does. The topic count is in the topics card's header, so it isn't repeated. %>
+  <div class="record-column">
+    <section class="surface" aria-labelledby="tag-cognates">
+      <div class="surface-head"><h2 id="tag-cognates">Cognates</h2></div>
       <div class="surface-body">
-        <dl class="details details--stacked">
-          <dt>Used on</dt><dd><%= pluralize(@tag.taggings_count, "topic") %></dd>
-          <dt>Cognates</dt>
-          <dd>
-            <% if @tag.cognates_tags.any? %>
-              <ul class="chips"><% @tag.cognates_tags.each do |cognate| %><li class="chip"><%= link_to cognate.name, tag_path(cognate), data: { turbo: false } %></li><% end %></ul>
-              <p class="form-help-text mt-2 mb-0">Tagging a topic with this tag also adds these.</p>
-            <% else %><span class="muted">None</span><% end %>
-          </dd>
-        </dl>
+        <% if @tag.cognates_tags.any? %>
+          <ul class="chips"><% @tag.cognates_tags.each do |cognate| %><li class="chip"><%= link_to cognate.name, tag_path(cognate), data: { turbo: false } %></li><% end %></ul>
+          <p class="form-help-text mt-2 mb-0">Tagging a topic with this tag also adds these.</p>
+        <% else %>
+          <p class="muted m-0">None</p>
+        <% end %>
       </div>
     </section>
+
+    <%= render "taggings" %>
+
+    <%= render "shared/record_meta", record: @tag %>
   </div>
 </div>

@@ -300,9 +300,21 @@ The rule for every table (decided 2026-11-25, see decisions.md):
   danger.
 - **Record pages:** page header with the actions (primary Edit first, then secondary, then a quiet
   red Delete), a "Back to …" link, then panels; details in a `<dl class="details">`.
-  - **One column** (`.record-column`, reading width) unless there's real secondary content for a
-    side column (`.grid-2`): the beacon's API key is; three timestamps aren't. Shopify Polaris
-    gives the same rule for its two-column layout.
+  - **Every record page is one column** (`.record-column`, reading width): topics, providers,
+    users, beacons, regions, tags and import reports. No side column, and no labels stacked over
+    values (`.grid-2` and `.details--stacked` are gone). A side column is only right for a long,
+    consistent property list beside a long main column (Stripe, Linear, GitHub); SkillRx's held
+    one to three facts beside a much taller column, so they read as half-empty cards. Shopify
+    Polaris gives the same rule. A new side column needs a design review first.
+  - **Status goes beside the name** (`page_header` `badge:`): topics, beacons, import reports.
+  - **Facts are labels beside values** (`.details`). Facts that read in sequence (an import's
+    created, started, finished) sit side by side in `.facts`, stacked on a phone.
+  - **Credentials are one row** (`.key-row`): the masked key and a one-line note on the left, the
+    actions on the right, the main action last (Revoke key, ghost-danger, then Regenerate key,
+    secondary), as Stripe lists API keys and GitHub lists deploy keys. A revoked key says when,
+    and offers only Regenerate.
+  - **Related records are listed, not just counted**, when the page can't link to a list that
+    matches the count: a region lists its beacons with their status.
   - **Row metadata is a quiet line, never a card:** `shared/_record_meta` renders "Added · Last
     updated · ID" in 13px gray under the content, as GitHub, Linear and Notion show "created" and
     "edited". It was a "Record" card on the right, stretched to the height of the left column.

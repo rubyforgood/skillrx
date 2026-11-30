@@ -1,10 +1,38 @@
 <% content_for :title, "Import ##{@import_report.id}" %>
 
 <div class="page">
-  <%= render "shared/page_header", title: "Import ##{@import_report.id}", subtitle: @import_report.import_type.humanize %>
+  <%= render "shared/page_header", title: "Import ##{@import_report.id}", subtitle: @import_report.import_type.humanize,
+        badge: import_status_pill(@import_report) %>
   <p class="back-link"><%= link_to "Back to import reports", import_reports_path %></p>
 
-  <div class="grid-2" id="<%= dom_id @import_report %>">
+  <%# One column (docs/design/design.md, "Record pages"): status beside the title, the three times in
+      a row (they're a sequence), then the summary and the errors table at full width. %>
+  <div class="record-column" id="<%= dom_id @import_report %>">
+    <section class="surface" aria-labelledby="import-timing">
+      <div class="surface-head"><h2 id="import-timing">Timing</h2></div>
+      <div class="surface-body">
+        <dl class="facts">
+          <div><dt>Created</dt><dd><%= import_time(@import_report.created_at, "") %></dd></div>
+          <div><dt>Started</dt><dd><%= import_time(@import_report.started_at, "Not started") %></dd></div>
+          <div><dt>Finished</dt><dd><%= import_time(@import_report.completed_at, "Not finished") %></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <% if @import_report.summary_stats.present? %>
+      <section class="surface" aria-labelledby="import-summary">
+        <div class="surface-head"><h2 id="import-summary">Summary</h2></div>
+        <div class="surface-body">
+          <dl class="details">
+            <% @import_report.summary_stats.each do |key, value| %>
+              <dt><%= key.to_s.humanize %></dt>
+              <dd><%= value.is_a?(Hash) || value.is_a?(Array) ? tag.code(value.to_json, class: "uid") : value %></dd>
+            <% end %>
+          </dl>
+        </div>
+      </section>
+    <% end %>
+
     <section class="surface" aria-labelledby="import-errors">
       <div class="surface-head"><h2 id="import-errors">Errors</h2><span class="muted text-sm"><%= pluralize(@import_errors.size, "error") %></span></div>
       <% if @import_errors.any? %>
@@ -30,32 +58,5 @@
         <div class="surface-body"><p class="muted m-0">No errors.</p></div>
       <% end %>
     </section>
-
-    <div class="stack">
-      <section class="surface" aria-labelledby="import-status">
-        <div class="surface-head"><h2 id="import-status">Status</h2><%= import_status_pill(@import_report) %></div>
-        <div class="surface-body">
-          <dl class="details details--stacked">
-            <dt>Started</dt><dd><%= import_time(@import_report.started_at, "Not started") %></dd>
-            <dt>Finished</dt><dd><%= import_time(@import_report.completed_at, "Not finished") %></dd>
-            <dt>Created</dt><dd><%= import_time(@import_report.created_at, "") %></dd>
-          </dl>
-        </div>
-      </section>
-
-      <% if @import_report.summary_stats.present? %>
-        <section class="surface" aria-labelledby="import-summary">
-          <div class="surface-head"><h2 id="import-summary">Summary</h2></div>
-          <div class="surface-body">
-            <dl class="details details--stacked">
-              <% @import_report.summary_stats.each do |key, value| %>
-                <dt><%= key.to_s.humanize %></dt>
-                <dd><%= value.is_a?(Hash) || value.is_a?(Array) ? tag.code(value.to_json, class: "uid") : value %></dd>
-              <% end %>
-            </dl>
-          </div>
-        </section>
-      <% end %>
-    </div>
   </div>
 </div>
