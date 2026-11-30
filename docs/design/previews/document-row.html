@@ -134,9 +134,15 @@
   .docs .ib svg { width: 18px; height: 18px; color: currentColor; }
   .docs li { position: relative; }
   .one { max-width: 760px; }
+  /* Alignment toggle: icon and Download centered on the row, or on the name's first line. */
+  [data-align="top"] .docs li { align-items: flex-start; }
+  [data-align="top"] .docs li > svg { margin-top: 3px; }
+  [data-align="top"] .docs .dl, [data-align="top"] .docs .sz { line-height: 24px; }
+  [data-align="top"] .docs .ib { margin-top: -4px; }
+  .docs .nm, .docs .namecol .nm { line-height: 24px; }
 </style>
 
-<div class="wrap" id="root" data-view="a" data-device="phone">
+<div class="wrap" id="root" data-view="a" data-device="phone" data-align="top">
   <div class="chooser" role="toolbar" aria-label="Preview options">
     <div class="grp" role="group" aria-label="Version"><b>Show</b>
       <button type="button" data-k="view" data-v="today" aria-pressed="false">Today</button>
@@ -145,6 +151,9 @@
     <div class="grp" role="group" aria-label="Width"><b>Width</b>
       <button type="button" data-k="device" data-v="desktop" aria-pressed="false">Desktop</button>
       <button type="button" data-k="device" data-v="phone" aria-pressed="true">Phone</button></div>
+    <div class="grp" role="group" aria-label="Alignment"><b>Align</b>
+      <button type="button" data-k="align" data-v="top" aria-pressed="true">First line (recommended)</button>
+      <button type="button" data-k="align" data-v="center" aria-pressed="false">Center</button></div>
     <label><input type="checkbox" id="marks" checked> Numbered markers</label>
   </div>
   <h1 class="doc">Document rows on a phone</h1>
@@ -167,6 +176,9 @@
     <article class="note"><h3><span class="n">2</span>B: Download becomes an icon button</h3>
       <p>Keep the size inline and replace the word Download with a download icon (with "Download &lt;file name&gt;" as its accessible name, and a tooltip). It saves about 50px, less than A, and an icon on its own is easier to miss or misread, especially for people new to the app.</p>
       <p class="src">Gmail and Slack attachments do this, alongside a preview.</p></article>
+    <article class="note"><h3><span class="n">3</span>Icon and Download line up with the name</h3>
+      <p>Use <b>Align</b> to compare. Centered on the row is standard for one- and two-line rows; once a row runs to three lines or more, Material and Apple's guidelines put the leading icon and trailing action on the first line, so they stay beside the name they belong to. Aligning every row to the first line keeps all rows the same whatever the name's length, and matches design.md's rule for icons on wrapped list items.</p>
+      <p class="src">On desktop every row is one line, so both look the same there.</p></article>
   </div>
 </div>
 <script>
