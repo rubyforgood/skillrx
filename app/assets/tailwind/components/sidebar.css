@@ -56,7 +56,10 @@
 .shell-account-who { @apply flex min-w-0 flex-1 flex-col; }
 .shell-account-email { @apply truncate font-semibold; }
 .shell-account-role { @apply text-[13px] text-neutral-500; }
-.shell-account-chevron { @apply size-4 shrink-0 text-neutral-500; }
+/* One chevron pointing up, the way the menu opens; it turns down while the menu is open. It was a
+   double up/down chevron, which read as two icons and as a select for picking a value. */
+.shell-account-chevron { @apply size-4 shrink-0 text-neutral-500 transition-transform duration-150; }
+.shell-account-trigger[aria-expanded="true"] .shell-account-chevron { @apply rotate-180; }
 /* The menu says whose account it is, then its actions. It opens above the row and is as wide as
    the rail less 8px each side (shifted in by the menu's 8px edge padding). Matched with :has()
    because the panel is portalled to <body>, away from the rail. z-[55]: above the phone drawer (z-50),
