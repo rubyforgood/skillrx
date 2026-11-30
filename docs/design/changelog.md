@@ -61,3 +61,4 @@ signed in, plus 5 signed out). Exit 1: **4 distinct violations, 83 elements.**
 | `3278963` | Import reports (page and list): times in the viewer's time zone with the zone shown ("2:21 PM ET"; "GMT+3" where a zone has no short name). Browser tests in Los Angeles and Nairobi. 548 examples, 0 failures; WCAG 0. |
 | `15fddf8` | User and beacon meta lines show the zone with the time ("11:21 AM PT", "GMT+3"), like import reports; date-only lines unchanged. 548 examples, 0 failures. |
 | `5ec1d57` | Seeds: sample import reports are created a minute before they start, so created, started and finished read in order. |
+| `0fbc0c5` | Import report: errors are a one-column list instead of a table that overflowed the card on a phone; long file names, messages and JSON summary values wrap. 549 examples, 0 failures; WCAG, button and button-rules audits 0. |
