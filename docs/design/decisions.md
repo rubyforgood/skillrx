@@ -638,3 +638,15 @@ GitHub ("opened on"), Linear ("Created"), Stripe and Polaris write inline metada
 and set the label apart by weight and color instead: labels are 500-gray regular, values 700 medium.
 Colons are for a label and value on separate lines of a form or receipt, and the Microsoft and
 Material style guides drop them from UI labels.
+
+## 2026-11-30: Document rows: size under the name on a phone, aligned to the first line
+
+**Asked:** after names were made to wrap, "yes show me a preview", then "Shouldn't the download
+button and the icon be vertically aligned to the row?" and "build A with first-line alignment."
+
+**Decision (A):** on a phone the file size moves under the name, as Google Drive, Dropbox and iOS
+Files list files, so the name gets the row's width; desktop is unchanged. The file icon and the
+Download (or Remove) button sit on the name's first line in every row. Centering is standard for
+one- and two-line rows, but Material and Apple top-align from three lines, and rows here run from
+one to four, so first-line alignment keeps every row the same. Not chosen: B, Download as an icon
+(saves less room, easier to miss).

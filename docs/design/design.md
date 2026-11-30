@@ -318,6 +318,9 @@ The rule for every table (decided 2026-11-25, see decisions.md):
   - **No colons in the meta line:** labels are told apart by weight and color, not punctuation.
   - **File names wrap, never truncate** (`.document-name`): two files can differ only at the end.
     Sizes are sentence case ("37 bytes"; KB and MB are abbreviations), set in `en.yml`.
+  - **Document rows:** on a phone the size sits under the name (`.document-main`, `.document-size`);
+    from `sm` up it's beside Download. The icon and the action button sit on the name's first line
+    in every row, however far the name wraps. Preview: `previews/document-row.html`.
   - **A count links to what it counts** when there's a list for it: "13 topics" opens the topics
     list filtered to the provider, in any state, so the list matches the number.
 - **Confirming:** every `data-turbo-confirm` opens the app's own dialog (`shared/_confirm_dialog`,

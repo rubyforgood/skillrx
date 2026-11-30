@@ -294,13 +294,21 @@ nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; 
 .details--stacked dd { @apply mb-3 last:mb-0; }
 .documents { @apply m-0 flex list-none flex-col p-0; }
 .documents:empty { @apply hidden; }
-.document { @apply flex items-center gap-3 border-b border-neutral-100 px-1 py-2.5 last:border-b-0; }
+/* Icon and action sit on the name's first line, in every row, however far the name wraps
+   (previews/document-row.html): the name's line is 24px, so the 20px icon drops 2px and the 32px
+   button rises 4px to share its center. */
+.document { @apply flex items-start gap-3 border-b border-neutral-100 px-1 py-2.5 last:border-b-0; }
 .documents--list .document { @apply px-6; }
-.document svg { @apply size-5 shrink-0 text-neutral-500; }
+.document svg { @apply mt-0.5 size-5 shrink-0 text-neutral-500; }
+.document .button { @apply -my-1; } /* not ">": Herb wraps link_to output in a span in development */
 /* Names wrap rather than truncate: on a phone the size and Download take most of the row, and two
    files can differ only at the end ("introduction-t…"). Breaks at hyphens first, anywhere if needed. */
-.document-name { @apply min-w-0 flex-1 text-brand-700 underline-offset-2 [overflow-wrap:anywhere] hover:underline; }
-.document > :not(.document-name):not(svg) { @apply shrink-0; }
+.document-name { @apply min-w-0 flex-1 leading-6 text-brand-700 underline-offset-2 [overflow-wrap:anywhere] hover:underline; }
+.document > :not(.document-name, .document-main, svg) { @apply shrink-0; }
+/* Name and size: the size under the name on a phone (as Google Drive and iOS Files list files),
+   beside Download from sm up. */
+.document-main { @apply flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3; }
+.document-size { @apply text-[13px] leading-5 text-neutral-500 sm:shrink-0; }
 .dropzone { @apply flex cursor-pointer flex-col items-center gap-1 rounded-control border border-dashed border-neutral-500 bg-neutral-50 px-6 py-8 text-center hover:bg-neutral-100; }
 .dropzone svg { @apply size-7 text-neutral-500; }
 .dropzone-action { @apply font-semibold text-brand-700; }

@@ -23,8 +23,10 @@
         <% @topic.documents.each do |document| %>
           <li class="document">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>
-            <%= link_to document.filename, rails_blob_path(document, disposition: "inline"), class: "document-name" %>
-            <span class="muted text-sm"><%= number_to_human_size(document.byte_size) %></span>
+            <div class="document-main">
+              <%= link_to document.filename, rails_blob_path(document, disposition: "inline"), class: "document-name" %>
+              <span class="document-size"><%= number_to_human_size(document.byte_size) %></span>
+            </div>
             <%= link_to "Download", rails_blob_path(document, disposition: "attachment"), class: "button button-ghost button-sm",
                   aria: { label: "Download #{document.filename}" } %>
           </li>
