@@ -196,7 +196,9 @@ end
   ["documents_zip", "pending", nil, nil, []],
 ].each do |type, status, started, stats, errors|
   next if ImportReport.exists?(import_type: type, status: status)
-  report = ImportReport.create!(import_type: type, status: status, started_at: started, completed_at: (started && status != "pending" ? started + 3.minutes : nil), summary_stats: stats)
+  # An import is created, then started, then finished, so its times read in that order.
+  report = ImportReport.create!(import_type: type, status: status, created_at: (started ? started - 1.minute : Time.current),
+                                started_at: started, completed_at: (started && status != "pending" ? started + 3.minutes : nil), summary_stats: stats)
   errors.each { |kind, file, message| report.import_errors.create!(error_type: kind, file_name: file, error_message: message) }
 end
 
