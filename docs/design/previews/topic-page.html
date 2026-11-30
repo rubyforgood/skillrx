@@ -84,7 +84,7 @@
   .mk.inline { position: static; display: inline-grid; vertical-align: middle; margin-left: 8px; }
   .no-marks .mk { display: none; }
   .v { display: none; }
-  [data-view="today"] .v-today, [data-view="c1"] .v-c1, [data-view="c2"] .v-c2, [data-view="c3"] .v-c3, [data-view="c4"] .v-c4, .v-new { display: contents; } [data-view="today"] .v-new { display: none; }
+  [data-view="today"] .v-today, [data-view="final"] .v-final { display: contents; }
 
   .notes { margin-top: 28px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .note { background: #fff; border: 1px solid var(--n-200); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
@@ -126,28 +126,32 @@
   .facts div { min-width: 0; }
   .facts dt { font-size: 12px; color: var(--n-500); margin-bottom: 4px; }
   .facts dd { margin: 0; }
+  /* Shipped document row: size under the name on a phone, icon and Download on the first line. */
+  .docs li { align-items: flex-start; }
+  .docs li > svg { margin-top: 3px; }
+  .docs .nm { line-height: 24px; }
+  .docs .dl, .docs .sz { line-height: 24px; }
+  .docs .nm.wr { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+  .docs .namecol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .docs .namecol .sz2 { font-size: 13px; color: var(--n-500); line-height: 20px; }
+  @container (min-width: 701px) { .docs .namecol { flex-direction: row; align-items: baseline; gap: 12px; } .docs .namecol .nm { flex: 1; } }
+  .v-today .docs li { align-items: center; }
+  .v-today .docs li > svg { margin-top: 0; }
 </style>
 
-<div class="wrap" id="root" data-view="c1" data-device="desktop">
+<div class="wrap" id="root" data-view="final" data-device="desktop">
   <div class="chooser" role="toolbar" aria-label="Preview options">
-    <div class="grp" role="group" aria-label="Version">
-      <b>Show</b>
-      <button type="button" data-k="view" data-v="today" aria-pressed="false">Today</button>
-      <button type="button" data-k="view" data-v="c1" aria-pressed="true">1: tags in Description (recommended)</button>
-      <button type="button" data-k="view" data-v="c2" aria-pressed="false">2: tags under the title</button>
-      <button type="button" data-k="view" data-v="c3" aria-pressed="false">3: a Tags card</button>
-      <button type="button" data-k="view" data-v="c4" aria-pressed="false">4: a facts strip</button>
-    </div>
-    <div class="grp" role="group" aria-label="Width">
-      <b>Width</b>
+    <div class="grp" role="group" aria-label="Version"><b>Show</b>
+      <button type="button" data-k="view" data-v="today" aria-pressed="false">Before</button>
+      <button type="button" data-k="view" data-v="final" aria-pressed="true">Final (shipped)</button></div>
+    <div class="grp" role="group" aria-label="Width"><b>Width</b>
       <button type="button" data-k="device" data-v="desktop" aria-pressed="true">Desktop</button>
-      <button type="button" data-k="device" data-v="phone" aria-pressed="false">Phone</button>
-    </div>
+      <button type="button" data-k="device" data-v="phone" aria-pressed="false">Phone</button></div>
     <label><input type="checkbox" id="marks" checked> Numbered markers</label>
   </div>
 
-  <h1 class="doc">Topic page: where tags and UID go</h1>
-  <p class="lede">The one-column layout (status by the title, provider, language and date under it, one column) stays in every option below. What changes is the last card: a "Details" card holding only tags and a UID looks thin, and puts two unrelated things side by side. Tags describe the topic's content; the UID is an identifier for systems and support. So the options split them up. Option 1 is recommended.</p>
+  <h1 class="doc">Topic page: final design</h1>
+  <p class="lede">What shipped on the <code>skillsrxdesign</code> branch, 2026-11-29 and 30. Before, the topic page had a right-hand "Details" card with seven facts stacked label over value. Now it's one column: status and identifying facts in the header, tags under the description, the row's dates and IDs in a quiet line, and document rows that work on a phone. Switch to <b>Before</b> to compare.</p>
 
   <div class="stage">
     <div class="app">
@@ -165,10 +169,8 @@
           <div class="page">
             <div class="ph">
               <div>
-                <div class="titlerow"><h2>Introduction to English</h2><span class="v v-new"><span class="pill">Active</span></span></div>
-                <span class="v v-c1"><p class="subt">Ministry of Health<span class="dot">·</span>English<span class="dot">·</span>Published November 2026</p></span>
-                <span class="v v-c2"><p class="subt">Ministry of Health<span class="dot">·</span>English<span class="dot">·</span>Published November 2026</p><div class="hdrtags"><div class="chips"><span class="chip">ladder</span><span class="chip">legoscript</span><span class="chip">ibm hascript</span></div><span class="mk inline" style="margin-left:0">1</span></div></span>
-                <span class="v v-c3"><p class="subt">Ministry of Health<span class="dot">·</span>English<span class="dot">·</span>Published November 2026</p></span>
+                <div class="titlerow"><h2>Introduction to English</h2><span class="v v-final"><span class="pill">Active</span><span class="mk inline" style="margin-left:0">1</span></span></div>
+                <span class="v v-final"><p class="subt">Ministry of Health · English · Published November 2026<span class="mk inline">2</span></p></span>
               </div>
               <div class="acts"><span class="btn">Delete</span><span class="btn sec">Archive</span><span class="btn sec">Edit</span></div>
             </div>
@@ -178,12 +180,7 @@
               <div class="grid2 stretch">
                 <div class="stack">
                   <section class="surface"><div class="shead"><h3>About this topic</h3><span class="pill">Active</span></div><div class="sbody">Learn the basics of English</div></section>
-                  <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div>
-                    <ul class="docs">
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz">37 Bytes</span><span class="dl">Download</span></li>
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz">14 Bytes</span><span class="dl">Download</span></li>
-                    </ul>
-                  </section>
+                  <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div><ul class="docs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz">37 Bytes</span><span class="dl">Download</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz">14 Bytes</span><span class="dl">Download</span></li></ul></section>
                 </div>
                 <section class="surface"><div class="shead"><h3>Details</h3></div><div class="sbody">
                   <dl class="details stacked">
@@ -195,60 +192,11 @@
               </div>
             </div>
 
-            <div class="v v-c1"><div class="one">
+            <div class="v v-final"><div class="one">
               <section class="surface"><div class="shead"><h3>Description</h3></div><div class="sbody">Learn the basics of English
-                <div class="tagrow"><span class="chip">ladder</span><span class="chip">legoscript</span><span class="chip">ibm hascript</span><span class="mk inline" style="margin-left:0">1</span></div></div></section>
-              <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div>
-                    <ul class="docs">
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz">37 Bytes</span><span class="dl">Download</span></li>
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz">14 Bytes</span><span class="dl">Download</span></li>
-                    </ul>
-                  </section>
-              <p class="meta"><span>Added <b>Nov 25, 2026</b></span><span>Last updated <b>Nov 25, 2026</b></span><span>ID <b>7</b></span><span>UID <span class="mono">d290f1ee-6c54-4b01-90e6-d701748f0851</span><span class="copy">Copy</span></span><span class="mk inline" style="margin-left:0">2</span></p>
-            </div></div>
-
-            <div class="v v-c2"><div class="one">
-              <section class="surface"><div class="shead"><h3>Description</h3></div><div class="sbody">Learn the basics of English</div></section>
-              <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div>
-                    <ul class="docs">
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz">37 Bytes</span><span class="dl">Download</span></li>
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz">14 Bytes</span><span class="dl">Download</span></li>
-                    </ul>
-                  </section>
-              <p class="meta"><span>Added <b>Nov 25, 2026</b></span><span>Last updated <b>Nov 25, 2026</b></span><span>ID <b>7</b></span><span>UID <span class="mono">d290f1ee-6c54-4b01-90e6-d701748f0851</span><span class="copy">Copy</span></span><span class="mk inline" style="margin-left:0">2</span></p>
-            </div></div>
-
-            <div class="v v-c3"><div class="one">
-              <section class="surface"><div class="shead"><h3>Description</h3></div><div class="sbody">Learn the basics of English</div></section>
-              <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div>
-                    <ul class="docs">
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz">37 Bytes</span><span class="dl">Download</span></li>
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz">14 Bytes</span><span class="dl">Download</span></li>
-                    </ul>
-                  </section>
-              <section class="surface"><div class="shead"><h3>Tags</h3><span class="cnt">3 tags</span></div><div class="sbody"><div class="chips"><span class="chip">ladder</span><span class="chip">legoscript</span><span class="chip">ibm hascript</span></div></div></section>
-              <span class="mk" style="right: 24px; top: 440px;">1</span>
-              <p class="meta"><span>Added <b>Nov 25, 2026</b></span><span>Last updated <b>Nov 25, 2026</b></span><span>ID <b>7</b></span><span>UID <span class="mono">d290f1ee-6c54-4b01-90e6-d701748f0851</span><span class="copy">Copy</span></span><span class="mk inline" style="margin-left:0">2</span></p>
-            </div></div>
-
-            <div class="v v-c4"><div class="one">
-              <section class="surface"><div class="sbody">
-                <dl class="facts">
-                  <div><dt>Provider</dt><dd>Ministry of Health</dd></div>
-                  <div><dt>Language</dt><dd>English</dd></div>
-                  <div><dt>Published</dt><dd>November 2026</dd></div>
-                  <div><dt>Tags</dt><dd><div class="chips"><span class="chip">ladder</span><span class="chip">legoscript</span><span class="chip">ibm hascript</span></div></dd></div>
-                </dl>
-              </div></section>
-              <span class="mk" style="right: 24px; top: 150px;">1</span>
-              <section class="surface"><div class="shead"><h3>Description</h3></div><div class="sbody">Learn the basics of English</div></section>
-              <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div>
-                    <ul class="docs">
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz">37 Bytes</span><span class="dl">Download</span></li>
-                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><a class="lnk nm" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz">14 Bytes</span><span class="dl">Download</span></li>
-                    </ul>
-                  </section>
-              <p class="meta"><span>Added <b>Nov 25, 2026</b></span><span>Last updated <b>Nov 25, 2026</b></span><span>ID <b>7</b></span><span>UID <span class="mono">d290f1ee-6c54-4b01-90e6-d701748f0851</span><span class="copy">Copy</span></span><span class="mk inline" style="margin-left:0">2</span></p>
+                <div class="tagrow"><span class="chip">ladder</span><span class="chip">legoscript</span><span class="chip">ibm hascript</span><span class="mk inline" style="margin-left:0">3</span></div></div></section>
+              <section class="surface"><div class="shead"><h3>Documents</h3><span class="cnt">2 files</span></div><ul class="docs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><div class="namecol"><a class="lnk nm wr" href="#" onclick="return false">introduction-to-english.pdf</a><span class="sz2">37 bytes<span class='mk inline'>5</span></span></div><span class="dl">Download</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><div class="namecol"><a class="lnk nm wr" href="#" onclick="return false">introduction-to-english-audio.mp3</a><span class="sz2">14 bytes</span></div><span class="dl">Download</span></li></ul></section>
+              <p class="meta"><span>Added <b>Nov 25, 2026</b></span><span>Last updated <b>Nov 25, 2026</b></span><span>ID <b>7</b></span><span>UID <span class="mono">d290f1ee-6c54-4b01-90e6-d701748f0851</span><span class="copy">Copy</span></span><span class="mk inline" style="margin-left:0">4</span></p>
             </div></div>
           </div>
         </div>
@@ -257,31 +205,26 @@
   </div>
 
   <div class="notes">
-    <article class="note">
-      <h3><span class="n">1</span>Where the tags go</h3>
-      <p><b>1 (recommended):</b> under the description, in the same card, with no label: the chips explain themselves. GitHub shows a repository's topics this way, under its About text, and blogs and YouTube put tags right under the content they describe. <b>2:</b> under the title, with provider and language: the most visible, but the header gets busy on a phone when a topic has many tags. <b>3:</b> a "Tags" card of their own: clear, but a whole card for a row of chips. <b>4:</b> one strip of facts (provider, language, published, tags) instead of the line under the title, like a Jira or Notion property bar.</p>
-      <p class="src">Today: a "Tags" label stacked over the chips in the right-hand card.</p>
-    </article>
-    <article class="note">
-      <h3><span class="n">2</span>The UID joins the quiet line, with Copy</h3>
-      <p>The UID identifies the topic for beacons, imports and support, like the ID beside it, so it goes in the "Added · Last updated · ID" line with a Copy button: people copy a UID, they don't read it. It's still searchable from the topics list, where it's also a column. On a phone it wraps under the dates.</p>
-      <p class="src">GitHub and Stripe show IDs this way: small, monospace, with copy.</p>
-    </article>
+    <article class="note"><h3><span class="n">1</span>Status beside the title</h3>
+      <p>"Active" or "Archived" describes the whole topic, so it sits next to the name (the page header's <code>badge:</code>), as GitHub shows "Open". The first card is now "Description", the form field's name.</p></article>
+    <article class="note"><h3><span class="n">2</span>Identifying facts under the title</h3>
+      <p>Provider · language · publication date, one line, like the provider page's type. On a phone they're on the first screen, not under the documents.</p></article>
+    <article class="note"><h3><span class="n">3</span>Tags under the description</h3>
+      <p>Unlabeled chips in the description's card, as GitHub shows a repository's topics under About. Chosen over tags under the title, a Tags card, or a facts strip.</p></article>
+    <article class="note"><h3><span class="n">4</span>Dates and IDs as a quiet line</h3>
+      <p><code>shared/_record_meta</code>, as on providers, users and beacons, plus the UID in monospace with <b>Copy</b> (announced to screen readers). Dates are in the viewer's time zone. Labels have no colons: they're set apart by weight and color, as GitHub, Linear and Stripe do.</p></article>
+    <article class="note"><h3><span class="n">5</span>Document rows</h3>
+      <p>Sizes say "37 bytes". Names wrap instead of being cut off; on a phone the size sits under the name, and the icon and Download line up with the name's first line in every row. See <code>previews/document-row.html</code>.</p></article>
   </div>
 
   <div class="why">
-    <h2>What stays the same in every option</h2>
+    <h2>Where it lives</h2>
     <ul>
-      <li>Active / Archived next to the title; "Description" as the first card's name.</li>
-      <li>Provider, language and publication date in one line under the title (option 4 moves them into its strip instead).</li>
-      <li>One column at reading width; the right-hand card is gone.</li>
+      <li><code>topics/show.html.erb</code> and <code>topics/_topic.html.erb</code>; <code>shared/_page_header</code> (<code>badge:</code>), <code>shared/_record_meta</code> (<code>uid:</code>), the <code>copy</code> and <code>local-time</code> controllers.</li>
+      <li>Rules: <code>docs/design/design.md</code>, "Record pages". Reasons: <code>decisions.md</code>, 2026-11-29 and 2026-11-30.</li>
+      <li>Commits ff4004e (layout), ded0eec (sizes, wrapping), 03316b2 (document rows).</li>
     </ul>
-    <h2>Also noticed (not in this change unless you want it)</h2>
-    <ul>
-      <li>File sizes say "37 Bytes"; sentence case is "37 bytes".</li>
-      <li>On a phone, document names are cut off ("introduction-t…"). They could wrap to two lines instead.</li>
-    </ul>
-    <p>Earlier version of this review (A: one column with a Details card; B: properties panel) is in git history, commit 5fa81de.</p>
+    <p>The options considered on the way (A/B, then 1–4) are in this file's git history: 5fa81de and b0b81b4.</p>
   </div>
 </div>
 <script>
