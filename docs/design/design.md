@@ -312,6 +312,15 @@ The rule for every table (decided 2026-11-25, see decisions.md):
   - **Lists inside a record page are one column too:** an import's errors are a list (type, message,
     then file and topic), not a three-column table that ran out of the card on a phone. Long file
     names and messages wrap.
+  - **Pills are for tags and statuses only.** Things a person belongs to are rows or plain text: a
+    user's page lists their providers as rows (name, type, topic count) with "N providers · Change",
+    the users list shows them as comma-separated text, and administrators read "All providers".
+  - **Choosing from a short list is a checkbox list, not a typeahead** (`.checklist`, users form,
+    Providers): every option visible with its facts, so nobody needs to know a name. Past eight
+    options a filter box appears (`checklist-filter`). "Not listed? Add a provider" opens the
+    provider form in a new tab: a provider needs more than a name, so it isn't typed in here.
+  - **Dropdowns render on `<body>`** (Tom Select `dropdownParent`): cards clip their content for
+    their rounded corners, which cut lists off at the card's edge.
   - **Credentials are one row** (`.key-row`): the masked key and a one-line note on the left, the
     actions on the right, the main action last (Revoke key, ghost-danger, then Regenerate key,
     secondary), as Stripe lists API keys and GitHub lists deploy keys. A revoked key says when,

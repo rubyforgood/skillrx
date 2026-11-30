@@ -40,7 +40,8 @@ RSpec.describe "Updating a Tag", type: :system do
           tag_input.click
           tag_input.set("URTI")
 
-          expect(page).to have_css(".no-results", text: "No results found", visible: true)
+          # The list is rendered on <body>, outside the field.
+          expect(page.document).to have_css(".no-results", text: "No results found", visible: true)
         end
       end
     end

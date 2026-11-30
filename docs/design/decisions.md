@@ -674,3 +674,32 @@ a "2 beacons" link that opened all beacons. Tag: a Cognates card; "Used on" drop
 topics card's count). Import report: status beside the title, timing in a row, errors at full
 width. `.grid-2`, `.details--stacked` and `.stack` are removed. Option B for the beacon (keep the key
 column) was not chosen.
+
+## 2026-11-30: A user's providers: rows on their page, a checkbox list on the form
+
+**Asked:** "how does providers work on user details page, all these tags are so confusing, where do
+they come from?" Then, on `previews/user-providers.html`: "does A enable a user to remove providers
+or add new ones?", "in the edit users page, can the user create a chip? it's a typeahead so they
+would have to know the names … that is NOT ideal", and "yes build it, also fix the bug on the edit
+users page, the dropdown is hidden and cuts off at the edge of the card. also the helper text copy
+is not ideal and needs to be aligned with std."
+
+**How it works:** an administrator picks a contributor's providers on the user form; each is a
+link (a contributor record). A contributor sees and edits only those providers' topics. They
+showed in three places, always as gray pills that look like topic tags.
+
+**Decision (A, on all three pages):**
+- User page: a Providers card, one row per provider (name, type, topic count), "They can see and
+  edit topics from these providers.", and "N providers · Change" (to the form's Providers field).
+  The Role row went: the subtitle says it. Administrators read one sentence and have no Change.
+- Users list: providers as plain text.
+- Form: a checkbox list with each provider's type and topic count instead of a typeahead you had to
+  know names for; a filter past eight providers; "Not listed? Add a provider" in a new tab, since a
+  provider needs a type and may need a prefix and regions.
+- Hint copy, as GOV.UK and Polaris write it (say what to do, one sentence, sentence case):
+  "Select the providers whose topics this person can see and edit. Not needed for administrators."
+  Administrator: "Can see and edit every provider's topics, and use the administration pages."
+- The clipped dropdown was every Tom Select field: cards are `overflow: hidden` for their rounded
+  corners. Dropdowns now render on `<body>` (`dropdownParent`), on all forms.
+
+**Not chosen:** B (links in the Access card; a dropdown with a chevron).

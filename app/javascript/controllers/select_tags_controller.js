@@ -43,6 +43,9 @@ export default class extends Controller {
       },
       create: allowNew,
       maxOptions: null,
+      // On <body>, not inside the field: cards clip their content (overflow: hidden, for the rounded
+      // corners), which cut the list off at the card's edge. Tom Select positions it under the field.
+      dropdownParent: "body",
       closeAfterSelect: false,
       hideSelected: true,
       onItemAdd: function () {

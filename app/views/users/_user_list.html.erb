@@ -23,9 +23,10 @@
               </th>
               <td><rfg-status-pill tone="<%= user.is_admin? ? "brand" : "neutral" %>"><%= user.is_admin? ? "Administrator" : "Contributor" %></rfg-status-pill></td>
               <td>
-                <% if user.providers.any? %>
-                  <ul class="chips"><% user.providers.each do |provider| %><li class="chip"><%= provider.name %></li><% end %></ul>
-                <% elsif user.is_admin? %>All<% else %><span class="muted">None</span><% end %>
+                <%# Plain text, not pills: pills are for tags and statuses (design.md, "Record pages"). %>
+                <% if user.is_admin? %><span class="muted">All providers</span>
+                <% elsif user.providers.any? %><%= user.providers.map(&:name).sort.join(", ") %>
+                <% else %><span class="muted">None</span><% end %>
               </td>
               <td class="whitespace-nowrap"><%= user.created_at.strftime("%b %-d, %Y") %></td>
               <td class="actions-col">

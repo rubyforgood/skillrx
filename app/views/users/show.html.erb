@@ -11,21 +11,30 @@
   <p class="back-link"><%= link_to "Back to users", users_path %></p>
 
   <div class="record-column" id="<%= dom_id @user %>">
-    <section class="surface" aria-labelledby="user-access">
-      <div class="surface-head"><h2 id="user-access">Access</h2></div>
-      <div class="surface-body">
-        <dl class="details">
-          <dt>Role</dt>
-          <dd><%= @user.is_admin? ? "Administrator: every provider, plus the administration pages" : "Contributor: topics for their providers" %></dd>
-          <dt>Providers</dt>
-          <dd>
-            <% if @user.providers.any? %>
-              <ul class="chips"><% @user.providers.each do |provider| %><li class="chip"><%= link_to provider.name, provider_path(provider) %></li><% end %></ul>
-            <% elsif @user.is_admin? %>All, as an administrator
-            <% else %><span class="muted">None. They can't see any topics until one is added.</span><% end %>
-          </dd>
-        </dl>
+    <%# Providers as rows, like a provider's Contributors card from the other side: what this
+        person can work on, with a Change link to the form's Providers field (decisions.md,
+        2026-11-30). No Role row: the subtitle says it. Pills are for tags and statuses only. %>
+    <% providers = @user.providers.order(:name) %>
+    <section class="surface" aria-labelledby="user-providers">
+      <div class="surface-head">
+        <h2 id="user-providers">Providers</h2>
+        <% unless @user.is_admin? %>
+          <span class="muted text-sm"><%= pluralize(providers.size, "provider") %> · <%= link_to "Change", edit_user_path(@user, anchor: "providers"), class: "surface-head-link", aria: { label: "Change providers" } %></span>
+        <% end %>
       </div>
+      <% if @user.is_admin? %>
+        <div class="surface-body"><p class="m-0">All providers. Administrators can see and edit every provider's topics, and use the administration pages.</p></div>
+      <% elsif providers.any? %>
+        <p class="surface-intro">They can see and edit topics from these providers.</p>
+        <% topic_counts = Topic.where(provider: providers).group(:provider_id).count %>
+        <ul class="people">
+          <% providers.each do |provider| %>
+            <li><%= link_to provider.name, provider_path(provider), class: "flex-1" %><span class="muted text-sm"><%= [provider.provider_type.presence, pluralize(topic_counts.fetch(provider.id, 0), "topic")].compact.join(" · ") %></span></li>
+          <% end %>
+        </ul>
+      <% else %>
+        <div class="surface-body"><p class="muted m-0">None. They can't see any topics until one is added.</p></div>
+      <% end %>
     </section>
 
     <%= render "shared/record_meta", record: @user, with_time: true %>

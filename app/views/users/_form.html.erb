@@ -20,21 +20,44 @@
       <%= form.check_box :is_admin, aria: { describedby: "user_is_admin_hint" } %>
       <div>
         <%= form.label :is_admin, "Administrator" %>
-        <p id="user_is_admin_hint" class="form-help-text m-0">Can manage every provider's topics, plus beacons, users and the other administration pages.</p>
+        <p id="user_is_admin_hint" class="form-help-text m-0">Can see and edit every provider's topics, and use the administration pages.</p>
       </div>
     </div>
 
-    <%# Existing providers only: allow-new was true, which let someone type a name that was then
-        submitted as a provider id and failed. %>
-    <div data-controller="select-tags">
-      <%# Required for a contributor only, so it's said in the hint, not marked (design system design.md,
-          "Forms": a conditional requirement is stated in words). %>
-      <%= form_field form, :provider_ids, label: "Providers", hint: "They can see and edit topics from these providers. Required unless they're an administrator." do %>
-        <%= form.select :provider_ids, options_from_collection_for_select(Provider.order(:name), :id, :name, user.providers.ids),
-              { include_blank: false }, multiple: true, placeholder: "Choose providers",
-              data: { "allow-new": "false", "allow-clear": "true", "select-tags-target": "tagList" } %>
+    <%# Providers as a checkbox list, each with its type and topic count, so nobody has to know a
+        name to find it (decisions.md, 2026-11-30). A fieldset, so the legend and hint are read with
+        every box. Required for a contributor only, so the hint says so instead of a marker. A missing
+        provider is added on the provider form: it needs a type and may need a prefix and regions. %>
+    <% providers = Provider.order(:name) %>
+    <% topic_counts = Topic.group(:provider_id).count %>
+    <% provider_errors = user.errors.full_messages_for(:provider_ids) %>
+    <fieldset id="providers" class="form-field checklist-field <%= "form-field--invalid" if provider_errors.any? %>"
+              aria-describedby="<%= ["user_provider_ids_hint", ("user_provider_ids_error" if provider_errors.any?)].compact.join(" ") %>"
+              data-controller="checklist-filter">
+      <legend class="form-label">Providers</legend>
+      <p id="user_provider_ids_hint" class="form-help-text">Select the providers whose topics this person can see and edit. Not needed for administrators.</p>
+      <% if providers.size > 8 %>
+        <input type="search" class="form-input mb-2" placeholder="Filter providers" aria-label="Filter providers"
+               data-action="input->checklist-filter#filter" data-checklist-filter-target="input">
       <% end %>
-    </div>
+      <% if providers.any? %>
+        <div class="checklist">
+          <%= form.collection_check_boxes :provider_ids, providers, :id, :name do |box| %>
+            <%= box.label(class: "checklist-item", data: { checklist_filter_target: "item", name: box.text.downcase }) do %>
+              <%= box.check_box %>
+              <span><%= box.text %>
+                <span class="checklist-meta"><%= [box.object.provider_type.presence, pluralize(topic_counts.fetch(box.object.id, 0), "topic")].compact.join(" · ") %></span></span>
+            <% end %>
+          <% end %>
+          <p class="checklist-empty" hidden data-checklist-filter-target="empty">No providers match.</p>
+        </div>
+      <% else %>
+        <p class="muted m-0">No providers yet.</p>
+        <%= form.hidden_field :provider_ids, multiple: true, value: "" %>
+      <% end %>
+      <p class="form-help-text mt-2 mb-0">Not listed? <%= link_to "Add a provider", new_provider_path, target: "_blank", rel: "noopener" %> (opens in a new tab).</p>
+      <% if provider_errors.any? %><p id="user_provider_ids_error" class="form-error"><%= provider_errors.to_sentence %></p><% end %>
+    </fieldset>
   </div>
 
   <div class="form-actions">

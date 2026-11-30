@@ -260,6 +260,10 @@ nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; 
 .surface-body { @apply p-6; }
 .surface-head { @apply flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-6 py-4; }
 .surface-head h2 { @apply m-0 text-base font-semibold text-neutral-900; }
+/* A link beside a card's count ("2 providers · Change"). */
+.surface-head-link { @apply font-medium text-brand-700 underline-offset-2 hover:underline; }
+/* One sentence under a card's heading, before a list (a user's providers). */
+.surface-intro { @apply m-0 px-6 pt-4 pb-1 text-sm text-neutral-700; }
 .details { @apply m-0 grid gap-x-8 gap-y-4 sm:grid-cols-[12rem_1fr]; }
 .details dt { @apply text-sm font-medium text-neutral-500; }
 .details dd { @apply m-0 min-w-0 break-words text-neutral-900; }
@@ -356,5 +360,16 @@ nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; 
 .people a { @apply font-medium text-brand-700 underline-offset-2 hover:underline; }
 .row-person { @apply inline-flex items-center gap-2.5; }
 .checkbox-field { @apply flex items-start gap-3; }
+/* A checkbox list (users form, Providers): a bordered list of rows, each a box, a name and a gray
+   line of facts. The fieldset resets the browser's border and padding. */
+.checklist-field { @apply m-0 min-w-0 border-0 p-0; }
+.checklist-field legend { @apply mb-1 p-0; }
+.checklist { @apply flex max-h-96 flex-col overflow-y-auto rounded-control border border-neutral-200; }
+.checklist-item { @apply flex cursor-pointer items-start gap-3 border-b border-neutral-100 px-3 py-2.5 text-neutral-900 last:border-b-0 hover:bg-neutral-50; }
+.checklist-item[hidden] { @apply hidden; }
+.checklist-item input[type="checkbox"] { @apply mt-0.5 size-5 shrink-0 cursor-pointer accent-brand-600; }
+.checklist-meta { @apply block text-[13px] text-neutral-500; }
+.form-help-text a { @apply font-medium text-brand-700 underline underline-offset-2; }
+.checklist-empty { @apply m-0 px-3 py-2.5 text-sm text-neutral-500; }
 .checkbox-field input[type="checkbox"] { @apply mt-0.5 size-5 shrink-0 cursor-pointer accent-brand-600; }
 .checkbox-field label { @apply cursor-pointer font-medium text-neutral-900; }
