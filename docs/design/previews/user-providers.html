@@ -1,0 +1,222 @@
+<title>SkillRx user providers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: a sticky chooser (Today / A / B, Desktop / Phone), then a topic's record page in the
+     SkillRx shell, then numbered notes keyed to markers and a short "where it applies" list. Single
+     light look on purpose: it previews SkillRx, which is light only. Values are SkillRx's tokens:
+     logo blue, slate neutrals, 16px surfaces, 8px controls. */
+  :root {
+    --brand-50: #eef6fb; --brand-100: #d5e8f4; --brand-600: #055889; --brand-700: #044a72;
+    --n-50: #f8fafc; --n-100: #f1f5f9; --n-200: #e2e8f0; --n-300: #cbd5e1; --n-500: #64748b; --n-700: #334155; --n-900: #0f172a;
+    --mark: #e11d48;
+    --font: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--n-900); background: var(--n-100); font-size: 14px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-block: 0 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+
+  .chooser { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--n-900); color: #fff; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 24px; padding: 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--n-900); }
+  .chooser .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chooser b { font-weight: 600; margin-right: 4px; }
+  .chooser button { background: #374151; color: #fff; border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  .chooser button[aria-pressed="true"] { background: #fff; color: var(--n-900); font-weight: 600; }
+  .chooser label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  h1.doc { font-size: 26px; margin: 8px 0 6px; text-wrap: balance; }
+  .lede { color: var(--n-700); max-width: 74ch; line-height: 1.55; margin: 0 0 20px; }
+
+  .stage { display: flex; justify-content: center; }
+  .app { width: 100%; max-width: 1180px; background: var(--n-50); border: 1px solid var(--n-200); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgb(15 23 42 / .08); container-type: inline-size; }
+  [data-device="phone"] .app { max-width: 390px; }
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 560px; }
+  @container (max-width: 700px) { .shell { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } .topbar { display: flex !important; } }
+  .topbar { display: none; height: 56px; align-items: center; gap: 12px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--n-200); font-weight: 800; color: var(--brand-600); }
+  .rail { background: #fff; border-right: 1px solid var(--n-200); }
+  .logo { height: 60px; display: flex; align-items: center; padding: 0 18px; border-bottom: 1px solid var(--n-200); font-weight: 800; color: var(--brand-600); letter-spacing: .02em; }
+  .nav { padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+  .nav span { padding: 8px 10px; border-radius: 8px; color: var(--n-700); font-weight: 500; }
+  .nav .sub { padding-left: 24px; font-size: 14px; font-weight: 400; }
+  .nav .cur { background: var(--brand-50); color: var(--brand-700); font-weight: 600; }
+
+  .page { padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; min-width: 0; position: relative; }
+  @container (max-width: 700px) { .page { padding: 20px 16px 32px; } }
+  .ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 16px; }
+  .ph h2 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
+  .ph .subt { margin: 4px 0 0; color: var(--n-500); font-size: 15px; }
+  .acts { display: flex; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; font-weight: 500; background: none; color: var(--n-700); }
+  .btn.sec { border-color: var(--n-500); background: #fff; color: var(--n-900); }
+  .back { margin: -8px 0 0; font-size: 14px; color: var(--brand-700); }
+
+  .grid2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .grid2.top { align-items: start; }
+  @container (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+  .stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .one { max-width: 760px; display: flex; flex-direction: column; gap: 20px; }
+  .surface { background: #fff; border: 1px solid var(--n-200); border-radius: 16px; box-shadow: 0 1px 2px rgb(15 23 42 / .05); min-width: 0; }
+  .shead { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--n-200); }
+  .shead h3 { margin: 0; font-size: 15px; }
+  .shead .cnt { font-size: 13px; color: var(--n-500); }
+  .sbody { padding: 20px 24px; }
+  dl.details { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px 24px; align-items: baseline; }
+  @container (max-width: 700px) { dl.details { grid-template-columns: minmax(0, 1fr); gap: 4px; } dl.details dd { margin-bottom: 12px; } }
+  dl.details dt { color: var(--n-500); font-size: 14px; }
+  dl.details dd { margin: 0; font-size: 15px; }
+  dl.stacked { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  dl.stacked dd { margin-bottom: 14px; }
+  .muted { color: var(--n-500); }
+  .chip { display: inline-block; background: var(--n-100); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+  a.lnk { color: var(--brand-700); text-decoration: none; font-weight: 500; }
+  a.lnk:hover { text-decoration: underline; }
+  .people { list-style: none; margin: 0; padding: 8px 0; }
+  .people li { display: flex; align-items: center; gap: 10px; padding: 8px 24px; }
+  .av { width: 28px; height: 28px; border-radius: 999px; background: var(--brand-100); color: var(--brand-700); display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; }
+  .meta { margin: 0; font-size: 13px; color: var(--n-500); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .meta b { font-weight: 500; color: var(--n-700); }
+
+  .mk { position: absolute; z-index: 3; width: 22px; height: 22px; border-radius: 999px; background: var(--mark); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
+  .mk.inline { position: static; display: inline-grid; vertical-align: middle; margin-left: 8px; }
+  .no-marks .mk { display: none; }
+  .v { display: none; }
+  [data-view="today"] .v-today, [data-view="a"] .v-a, [data-view="b"] .v-b { display: contents; }
+  .pg, .who { display: none; }
+  [data-page="user"] .pg-user, [data-page="list"] .pg-list { display: contents; }
+  [data-who="contributor"] .who-contributor, [data-who="admin"] .who-admin { display: contents; }
+  [data-page="list"] .only-user { display: none; }
+
+  .notes { margin-top: 28px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .note { background: #fff; border: 1px solid var(--n-200); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .note h3 { margin: 0; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+  .note h3 .n { width: 22px; height: 22px; border-radius: 999px; background: var(--mark); color: #fff; font-size: 12px; display: grid; place-items: center; flex: none; }
+  .note p { margin: 0; line-height: 1.55; color: var(--n-700); }
+  .note .src { font-size: 13px; color: var(--n-500); }
+  .why { margin-top: 28px; max-width: 78ch; line-height: 1.6; color: var(--n-700); }
+  .why h2 { font-size: 18px; color: var(--n-900); margin: 0 0 8px; }
+  .why p, .why ul { margin: 0 0 12px; }
+  .why code { font-size: 13px; background: #fff; border: 1px solid var(--n-200); border-radius: 4px; padding: 0 4px; }
+  .rec-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #166534; background: #e8f5ee; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+  .pill { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: #e8f5ee; color: #166534; font-size: 12px; font-weight: 600; }
+  .titlerow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .subt .dot { margin: 0 6px; color: var(--n-300); }
+  .docs { list-style: none; margin: 0; padding: 0; }
+  .docs li { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--n-200); min-width: 0; }
+  .docs li:first-child { border-top: 0; }
+  .docs svg { width: 18px; height: 18px; color: var(--n-500); flex: none; }
+  .docs .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .docs .sz { font-size: 13px; color: var(--n-500); flex: none; }
+  .docs .dl { font-size: 13px; font-weight: 500; color: var(--n-700); flex: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .wrapall { word-break: break-all; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .props { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px 12px; margin: 0; align-items: baseline; }
+  .props dt { color: var(--n-500); font-size: 13px; }
+  .props dd { margin: 0; font-size: 14px; min-width: 0; }
+  .order-first { order: -1; }
+  @container (min-width: 901px) { .order-first { order: 0; } }
+  .grid2.top > .stack, .grid2.top > section { align-self: start; }
+  .stretch { align-items: stretch; }
+  .tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--n-200); }
+  .hdrtags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .chip.lk { background: var(--brand-50); color: var(--brand-700); font-weight: 500; }
+  .meta .mono { color: var(--n-700); font-weight: 500; word-break: break-all; }
+  .copy { font-size: 12px; font-weight: 500; color: var(--brand-700); margin-left: 4px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+  .facts div { min-width: 0; }
+  .facts dt { font-size: 12px; color: var(--n-500); margin-bottom: 4px; }
+  .facts dd { margin: 0; }
+  /* Shipped document row: size under the name on a phone, icon and Download on the first line. */
+  .docs li { align-items: flex-start; }
+  .docs li > svg { margin-top: 3px; }
+  .docs .nm { line-height: 24px; }
+  .docs .dl, .docs .sz { line-height: 24px; }
+  .docs .nm.wr { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+  .docs .namecol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .docs .namecol .sz2 { font-size: 13px; color: var(--n-500); line-height: 20px; }
+  @container (min-width: 701px) { .docs .namecol { flex-direction: row; align-items: baseline; gap: 12px; } .docs .namecol .nm { flex: 1; } }
+  .v-today .docs li { align-items: center; }
+  .v-today .docs li > svg { margin-top: 0; }
+  .pill.brand { background: var(--brand-50); color: var(--brand-700); }
+  .pill.neutral { background: var(--n-100); color: var(--n-700); }
+  .intro { margin: 0; padding: 14px 24px 4px; font-size: 14px; color: var(--n-700); }
+  .rows { list-style: none; margin: 0; padding: 4px 0 8px; }
+  .rows li { display: flex; align-items: baseline; gap: 12px; padding: 10px 24px; border-top: 1px solid var(--n-100); }
+  .rows li:first-child { border-top: 0; }
+  .rows li .grow { flex: 1; min-width: 0; }
+  .rows li .muted { font-size: 13px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th, .tbl td { text-align: left; padding: 12px 16px; border-top: 1px solid var(--n-200); vertical-align: top; }
+  .tbl thead th { border-top: 0; font-size: 13px; color: var(--n-500); font-weight: 500; }
+  .tblwrap { overflow-x: auto; }
+  .av { width: 28px; height: 28px; border-radius: 999px; background: var(--brand-50); color: var(--brand-700); display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; margin-right: 8px; vertical-align: middle; }
+  .flow { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 12px 0 0; padding: 0; list-style: none; counter-reset: step; }
+  .flow li { background: #fff; border: 1px solid var(--n-200); border-radius: 12px; padding: 12px 14px; line-height: 1.5; color: var(--n-700); font-size: 14px; }
+  .flow li b { display: block; color: var(--n-900); margin-bottom: 2px; }
+  .note.hide { display: none; }
+</style>
+
+<div class="wrap" id="root" data-page="user" data-who="contributor" data-view="a" data-device="desktop">
+  <div class="chooser" role="toolbar" aria-label="Preview options">
+    <div class="grp" role="group" aria-label="Page"><b>Page</b>
+      <button type="button" data-k="page" data-v="user" aria-pressed="true">User page</button>
+      <button type="button" data-k="page" data-v="list" aria-pressed="false">Users list</button></div>
+    <div class="grp only-user" role="group" aria-label="User"><b>User</b>
+      <button type="button" data-k="who" data-v="contributor" aria-pressed="true">Contributor</button>
+      <button type="button" data-k="who" data-v="admin" aria-pressed="false">Administrator</button></div>
+    <div class="grp" role="group" aria-label="Version"><b>Show</b>
+      <button type="button" data-k="view" data-v="today" aria-pressed="false">Today</button>
+      <button type="button" data-k="view" data-v="a" aria-pressed="true">A: a Providers card (recommended)</button>
+      <button type="button" data-k="view" data-v="b" aria-pressed="false">B: links in Access</button></div>
+    <div class="grp" role="group" aria-label="Width"><b>Width</b>
+      <button type="button" data-k="device" data-v="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-k="device" data-v="phone" aria-pressed="false">Phone</button></div>
+    <label><input type="checkbox" id="marks" checked> Numbered markers</label>
+  </div>
+
+  <h1 class="doc">Providers on a user's page</h1>
+  <p class="lede">A user's page lists their providers as gray pills, the same pills SkillRx uses for topic tags, so they look like labels rather than what they are: the providers whose topics this person can see and edit. The users list does the same in its Providers column. Below: how providers get there, then two ways to show them. A is recommended.</p>
+
+  <h2 style="font-size:18px;margin:0 0 4px">How it works today</h2>
+  <ol class="flow">
+    <li><b>1. An administrator chooses them</b>On the user form, the Providers field (“They can see and edit topics from these providers”). Required for contributors; administrators don&#39;t need any.</li>
+    <li><b>2. SkillRx links the user to each one</b>Each choice is a link between the user and a provider (a “contributor” record). Nothing else: no role per provider.</li>
+    <li><b>3. It decides what they see</b>A contributor sees and edits only those providers&#39; topics. With more than one, Topics shows a Provider column and filter, remembered between visits.</li>
+    <li><b>4. It shows in three places</b>The user&#39;s page (Providers row), the users list (Providers column), and each provider&#39;s page (Contributors card, the same links from the other side).</li>
+  </ol>
+
+  <div class="stage" style="margin-top:24px">
+    <span class="pg pg-user"><span class="who who-contributor"><div class="app"><div class="shell"><aside class="rail" aria-hidden="true"><div class="logo">SKILL RX</div><div class="nav"><span class="">Topics</span><span class="">Beacons</span><span class="">Administration</span><span class="sub ">Providers</span><span class="sub ">Regions</span><span class="sub ">Languages</span><span class="sub ">Tags</span><span class="sub cur">Users</span><span class="sub ">Import reports</span><span class="sub ">Jobs</span></div></aside><div><div class="topbar" aria-hidden="true">☰ <span>SKILL RX</span></div><div class="page"><div class="ph"><div><div class="titlerow"><h2>me@mail.com</h2></div><p class="subt">Contributor</p></div><div class="acts"><span class="btn">Delete</span><span class="btn sec">Edit</span></div></div><p class="back">← Back to users</p><div class="v v-today"><div class="one"><section class="surface"><div class="shead"><h3>Access</h3></div><div class="sbody"><dl class="details"><dt>Role</dt><dd>Contributor: topics for their providers</dd><dt>Providers</dt><dd><div class="chips"><span class="chip">Ministry of Health</span><span class="chip">Community health clinic</span></div></dd></dl></div></section><p class="meta"><span>Added <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>Last updated <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>ID <b>38</b></span></p></div></div><div class="v v-a"><div class="one"><section class="surface"><div class="shead"><h3>Providers<span class="mk inline">1</span></h3><span class="cnt">2 providers</span></div><p class="intro">They can see and edit topics from these providers.<span class="mk inline">2</span></p><ul class="rows"><li><span class="grow"><a class="lnk" href="#" onclick="return false">Community health clinic</a><span class="mk inline">3</span></span><span class="muted">ngo · 13 topics</span></li><li><span class="grow"><a class="lnk" href="#" onclick="return false">Ministry of Health</a></span><span class="muted">government · 15 topics</span></li></ul></section><p class="meta"><span>Added <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>Last updated <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>ID <b>38</b></span></p></div></div><div class="v v-b"><div class="one"><section class="surface"><div class="shead"><h3>Access</h3></div><div class="sbody"><dl class="details"><dt>Role</dt><dd>Contributor: can see and edit topics from their providers</dd><dt>Providers</dt><dd><a class="lnk" href="#" onclick="return false">Community health clinic</a>, <a class="lnk" href="#" onclick="return false">Ministry of Health</a><span class="mk inline">4</span></dd></dl></div></section><p class="meta"><span>Added <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>Last updated <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>ID <b>38</b></span></p></div></div></div></div></div></div></span><span class="who who-admin"><div class="app"><div class="shell"><aside class="rail" aria-hidden="true"><div class="logo">SKILL RX</div><div class="nav"><span class="">Topics</span><span class="">Beacons</span><span class="">Administration</span><span class="sub ">Providers</span><span class="sub ">Regions</span><span class="sub ">Languages</span><span class="sub ">Tags</span><span class="sub cur">Users</span><span class="sub ">Import reports</span><span class="sub ">Jobs</span></div></aside><div><div class="topbar" aria-hidden="true">☰ <span>SKILL RX</span></div><div class="page"><div class="ph"><div><div class="titlerow"><h2>admin@mail.com</h2></div><p class="subt">Administrator</p></div><div class="acts"><span class="btn sec">Edit</span></div></div><p class="back">← Back to users</p><div class="v v-today"><div class="one"><section class="surface"><div class="shead"><h3>Access</h3></div><div class="sbody"><dl class="details"><dt>Role</dt><dd>Administrator: every provider, plus the administration pages</dd><dt>Providers</dt><dd>All, as an administrator</dd></dl></div></section><p class="meta"><span>Added <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>Last updated <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>ID <b>37</b></span></p></div></div><div class="v v-a"><div class="one"><section class="surface"><div class="shead"><h3>Providers<span class="mk inline">5</span></h3></div><p class="intro" style="padding-bottom:16px">All providers. Administrators can see and edit every provider&#39;s topics, and use the administration pages.</p></section><p class="meta"><span>Added <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>Last updated <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>ID <b>37</b></span></p></div></div><div class="v v-b"><div class="one"><section class="surface"><div class="shead"><h3>Access</h3></div><div class="sbody"><dl class="details"><dt>Role</dt><dd>Administrator: every provider, plus the administration pages</dd><dt>Providers</dt><dd>All providers</dd></dl></div></section><p class="meta"><span>Added <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>Last updated <b>Nov 30, 2026 at 11:28 AM ET</b></span><span>ID <b>37</b></span></p></div></div></div></div></div></div></span></span>
+    <span class="pg pg-list"><div class="app"><div class="shell"><aside class="rail" aria-hidden="true"><div class="logo">SKILL RX</div><div class="nav"><span class="">Topics</span><span class="">Beacons</span><span class="">Administration</span><span class="sub ">Providers</span><span class="sub ">Regions</span><span class="sub ">Languages</span><span class="sub ">Tags</span><span class="sub cur">Users</span><span class="sub ">Import reports</span><span class="sub ">Jobs</span></div></aside><div><div class="topbar" aria-hidden="true">☰ <span>SKILL RX</span></div><div class="page"><div class="ph"><div><div class="titlerow"><h2>Users</h2></div></div><div class="acts"><span class="btn sec" style="background:var(--brand-600);color:#fff;border-color:var(--brand-600)">Add a user</span></div></div><div class="v v-today"><section class="surface"><div class="tblwrap"><table class="tbl"><thead><tr><th>User</th><th>Role</th><th>Providers</th><th>Added</th></tr></thead><tbody><tr><th><span class="av">FE</span><a class="lnk" href="#" onclick="return false">federico@yost.test</a></th><td><span class="pill neutral">Contributor</span></td><td><div class="chips"><span class="chip">Ministry of Health</span></div></td><td>Nov 30, 2026</td></tr><tr><th><span class="av">ME</span><a class="lnk" href="#" onclick="return false">me@mail.com</a></th><td><span class="pill neutral">Contributor</span></td><td><div class="chips"><span class="chip">Ministry of Health</span><span class="chip">Community health clinic</span></div></td><td>Nov 30, 2026</td></tr><tr><th><span class="av">AD</span><a class="lnk" href="#" onclick="return false">admin@mail.com</a></th><td><span class="pill brand">Administrator</span></td><td>All</td><td>Nov 30, 2026</td></tr></tbody></table></div></section></div><div class="v v-a"><section class="surface"><div class="tblwrap"><table class="tbl"><thead><tr><th>User</th><th>Role</th><th>Providers<span class="mk inline">6</span></th><th>Added</th></tr></thead><tbody><tr><th><span class="av">FE</span><a class="lnk" href="#" onclick="return false">federico@yost.test</a></th><td><span class="pill neutral">Contributor</span></td><td>Ministry of Health</td><td>Nov 30, 2026</td></tr><tr><th><span class="av">ME</span><a class="lnk" href="#" onclick="return false">me@mail.com</a></th><td><span class="pill neutral">Contributor</span></td><td>Ministry of Health, Community health clinic</td><td>Nov 30, 2026</td></tr><tr><th><span class="av">AD</span><a class="lnk" href="#" onclick="return false">admin@mail.com</a></th><td><span class="pill brand">Administrator</span></td><td><span class="muted">All providers</span></td><td>Nov 30, 2026</td></tr></tbody></table></div></section></div><div class="v v-b"><section class="surface"><div class="tblwrap"><table class="tbl"><thead><tr><th>User</th><th>Role</th><th>Providers<span class="mk inline">6</span></th><th>Added</th></tr></thead><tbody><tr><th><span class="av">FE</span><a class="lnk" href="#" onclick="return false">federico@yost.test</a></th><td><span class="pill neutral">Contributor</span></td><td>Ministry of Health</td><td>Nov 30, 2026</td></tr><tr><th><span class="av">ME</span><a class="lnk" href="#" onclick="return false">me@mail.com</a></th><td><span class="pill neutral">Contributor</span></td><td>Ministry of Health, Community health clinic</td><td>Nov 30, 2026</td></tr><tr><th><span class="av">AD</span><a class="lnk" href="#" onclick="return false">admin@mail.com</a></th><td><span class="pill brand">Administrator</span></td><td><span class="muted">All providers</span></td><td>Nov 30, 2026</td></tr></tbody></table></div></section></div></div></div></div></div></span>
+  </div>
+
+  <div class="notes" id="notes"><article class="note pg-note" data-for="user"><h3><span class="n">1</span>A: providers get their own card, like a provider's Contributors</h3><p>The provider page lists its contributors as rows; the user page now mirrors it with a Providers card: one row per provider, its name as a link, then its type and topic count. That's how GitHub lists a person's teams and Google Workspace lists group memberships. The count in the header says how many.</p></article><article class="note pg-note" data-for="user"><h3><span class="n">2</span>One sentence says what it means</h3><p>"They can see and edit topics from these providers." That's the whole rule, in the same words as the form's hint. The Role row ("Contributor: topics for their providers") repeated the subtitle and said it less clearly, so it goes.</p></article><article class="note pg-note" data-for="user"><h3><span class="n">3</span>No more pills that look like tags</h3><p>Today providers are gray pills, the same pills topics use for tags and beacons use for providers, so they read as labels to click, filter or remove. Rows with links read as "things this person belongs to". design.md would reserve chips for tags.</p></article><article class="note pg-note" data-for="user"><h3><span class="n">4</span>B: keep the Access card, links instead of pills</h3><p>Smaller change: the Role row stays (with clearer wording) and providers become comma-separated links. Clearer than pills, but a long list becomes a hard-to-scan sentence, and there's no room for type or topic count.</p></article><article class="note pg-note" data-for="user"><h3><span class="n">5</span>Administrators: a sentence, not a list</h3><p>Administrators aren't linked to providers; they can do everything. A says so in one sentence instead of "All, as an administrator" in a Providers row.</p></article><article class="note pg-note" data-for="list"><h3><span class="n">6</span>Users list: plain text, not pills</h3><p>The Providers column shows names as text, comma-separated, wrapping if needed; administrators show "All providers" in gray. The Role column keeps its pill: a role is a status, which is what pills are for. Same in A and B.</p></article></div>
+
+  <div class="why">
+    <h2>Recommendation</h2>
+    <p><b>A.</b> It answers “what can this person work on?” at a glance, mirrors the provider page&#39;s Contributors card, scales to many providers, and keeps pills for tags and statuses only. In both A and B, the users list shows providers as plain text.</p>
+    <h2>Would change</h2>
+    <ul>
+      <li><code>users/show.html.erb</code>: the Providers card (A) or the Access card&#39;s wording and links (B).</li>
+      <li><code>users/_user_list.html.erb</code>: the Providers column as text.</li>
+      <li><code>design.md</code>: chips are for tags only; memberships are rows or text; roles and states are pills.</li>
+    </ul>
+    <p>Not changing: the user form&#39;s Providers field (its removable chips are how a multi-select shows choices), and who can see what.</p>
+  </div>
+</div>
+<script>
+  const root = document.getElementById("root");
+  document.querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => {
+    root.dataset[b.dataset.k] = b.dataset.v;
+    document.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  document.getElementById("marks").addEventListener("change", (e) => root.classList.toggle("no-marks", !e.target.checked));
+
+  const syncNotes = () => document.querySelectorAll(".pg-note").forEach((n) => n.classList.toggle("hide", n.dataset.for !== root.dataset.page));
+  document.querySelectorAll('[data-k="page"]').forEach((b) => b.addEventListener("click", syncNotes));
+  syncNotes();
+</script>
