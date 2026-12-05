@@ -46,6 +46,9 @@ RSpec.describe "users/index", type: :view do
     it "renders the current page of users" do
       render
       assert_select "table>tbody>tr", count: 10
+      expect(rendered).to include("25 users found")
+      expect(rendered).to include("Showing 10 of 25 users")
+      expect(rendered).not_to include("Total:")
     end
 
     it "renders pagination with multiple pages" do
