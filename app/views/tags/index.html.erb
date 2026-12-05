@@ -118,14 +118,8 @@
               <div>
                 <h2 class="text-2xl font-bold m-0">Content Tags</h2>
                 <p class="mt-1 m-0 text-white/80 text-sm">
-                  <%= pluralize(@tags.count, 'tag') %> found
+                  <%= pluralize(@pagy.count, 'tag') %> found
                 </p>
-              </div>
-            </div>
-
-            <div class="flex gap-3 items-center">
-              <div class="bg-white/10 py-2 px-4 rounded-full text-xs font-medium">
-                Total: <%= @tags.count %>
               </div>
             </div>
           </div>

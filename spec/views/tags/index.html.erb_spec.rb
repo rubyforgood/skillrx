@@ -41,6 +41,9 @@ RSpec.describe "tags/index", type: :view do
     it "renders the current page of tags" do
       render
       assert_select "table>tbody>tr", count: 10
+      expect(rendered).to include("25 tags found")
+      expect(rendered).to include("Showing 10 of 25 tags")
+      expect(rendered).not_to include("Total:")
     end
 
     it "renders pagination with multiple pages" do
