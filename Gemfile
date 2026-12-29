@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-ruby "4.0.9"
+ruby "4.1.0"
 
 gem "active_storage_validations"
 gem "acts-as-taggable-on", "~> 13.0"
@@ -9,7 +9,7 @@ gem "azure_file_shares"
 gem "bcrypt", "~> 3.1.22"
 gem "bootsnap", require: false
 gem "csv"
-gem "herb", "~> 0.10.1"
+gem "herb", "~> 0.10.2"
 gem "image_processing", "~> 2.0"
 gem "importmap-rails"
 gem "inline_svg"
@@ -30,7 +30,7 @@ gem "scout_apm_logging", "~> 2.1"
 gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"
-gem "solid_queue_monitor", "~> 2.2.0"
+gem "solid_queue_monitor", "~> 2.2.1"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
 gem "thruster", require: false
