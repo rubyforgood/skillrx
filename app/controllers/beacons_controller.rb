@@ -42,7 +42,7 @@ class BeaconsController < ApplicationController
     flash[:notice] = "API key has been successfully regenerated. API Key: #{api_key}"
     redirect_to beacon_path(@beacon, api_key: api_key)
 
-    rescue => StandardError
+    rescue StandardError
       flash[:alert] = "API key could not be regenerated."
       redirect_to @beacon
   end
@@ -71,7 +71,7 @@ class BeaconsController < ApplicationController
     flash[:notice] = "API key has been successfully revoked."
     redirect_to @beacon
 
-    rescue => StandardError
+    rescue StandardError
       flash[:alert] = "API key could not be revoked."
       redirect_to @beacon
   end

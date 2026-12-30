@@ -13,7 +13,10 @@ module TaggingHelpers
       # TomSelect creates a .ts-wrapper with a .ts-control input
       tag_input = find(".ts-control input")
       tag_input.click
-      tag_input.fill_in(with: tag_name)
+      # Cuprite's `fill_in` blurs the input when done, which makes TomSelect discard the text.
+      tag_input.send_keys(tag_name)
+      # TomSelect filters after a delay, so Enter could otherwise pick a stale option.
+      find(".ts-dropdown [data-selectable].active", text: tag_name)
       tag_input.send_keys(:enter)
     end
   end
