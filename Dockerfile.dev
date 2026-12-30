@@ -23,7 +23,6 @@ RUN apk add --no-cache \
     ca-certificates \
     ttf-freefont \
     chromium \
-    chromium-chromedriver \
     libffi-dev
 
 # Set Chrome environment variables

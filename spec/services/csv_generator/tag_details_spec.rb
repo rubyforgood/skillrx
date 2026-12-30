@@ -15,7 +15,7 @@ RSpec.describe CsvGenerator::TagDetails do
     let(:data) do
       header.tap do |csv|
         topic.taggings.each do |tagging|
-          csv << "#{tagging.tag.id},#{tagging.tag.name}\n"
+          csv << [ tagging.tag.id, tagging.tag.name ].to_csv
         end
       end
     end

@@ -60,8 +60,8 @@ end
 
 group :test do
   gem "capybara"
+  gem "cuprite"
   gem "database_cleaner"
   gem "rails-controller-testing"
-  gem "selenium-webdriver"
   gem "shoulda-matchers"
 end

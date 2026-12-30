@@ -13,14 +13,14 @@ RSpec.describe "Upload Management", type: :system do
 
     it "shows added documents" do
       page.attach_file(Rails.root.join("test/fixtures/images/logo_ruby_for_good.png")) do
-        page.find("#documents").click
+        page.find("label[for='documents']").click
       end
       expect(page).to have_text("logo_ruby_for_good.png")
     end
 
     it "deletes added documents" do
       page.attach_file(Rails.root.join("test/fixtures/images/logo_ruby_for_good.png")) do
-        page.find("#documents").click
+        page.find("label[for='documents']").click
       end
       expect(page).to have_text("logo_ruby_for_good.png")
       click_button("remove-button-1")
@@ -44,7 +44,7 @@ RSpec.describe "Upload Management", type: :system do
       it "does not replace pre-existing documents" do
         expect(page).to have_text("logo_ruby_for_good.png")
         page.attach_file(Rails.root.join("test/fixtures/images/skillrx_sidebar.png")) do
-          page.find("#documents").click
+          page.find("label[for='documents']").click
         end
         expect(page).to have_text("logo_ruby_for_good.png")
         expect(page).to have_text("skillrx_sidebar.png")
@@ -57,7 +57,7 @@ RSpec.describe "Upload Management", type: :system do
         it "does not add the document" do
           expect(page).to have_text("logo_ruby_for_good.png")
           page.attach_file(Rails.root.join("test/fixtures/images/skillrx_sidebar.png")) do
-            page.find("#documents").click
+            page.find("label[for='documents']").click
           end
           expect(page).to have_text("logo_ruby_for_good.png")
           expect(page).to have_text("skillrx_sidebar.png")
@@ -72,7 +72,7 @@ RSpec.describe "Upload Management", type: :system do
         it "does not add the document" do
           expect(page).to have_text("logo_ruby_for_good.png")
           page.attach_file(Rails.root.join("test/fixtures/files/file_text_test.txt")) do
-            page.find("#documents").click
+            page.find("label[for='documents']").click
           end
           expect(page).to have_text("logo_ruby_for_good.png")
           expect(page).to have_text("file_text_test.txt")
