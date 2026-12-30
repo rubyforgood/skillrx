@@ -15,8 +15,8 @@ module TaggingHelpers
       tag_input.click
       # Cuprite's `fill_in` blurs the input when done, which makes TomSelect discard the text.
       tag_input.send_keys(tag_name)
-      # TomSelect filters after a delay, so Enter could otherwise pick a stale option.
-      find(".ts-dropdown [data-selectable].active", text: tag_name)
+      # Wait for the active match in TomSelect's dropdown, which is rendered on <body>.
+      page.document.find(".ts-dropdown [data-selectable].active", text: tag_name, wait: 5)
       tag_input.send_keys(:enter)
     end
   end

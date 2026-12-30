@@ -21,6 +21,6 @@ class CsvGenerator::TagDetails < CsvGenerator::Base
             tagging.tag.name,
           ]
         end
-      end.uniq
+      end.uniq.sort_by(&:first)
   end
 end

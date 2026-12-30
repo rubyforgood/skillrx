@@ -13,9 +13,9 @@ class CsvGenerator::Files < CsvGenerator::Base
   end
 
   def scope
-    language.topics.active
+    language.topics.active.order(:id)
       .flat_map do |topic|
-        topic.documents.map do |doc|
+        topic.documents.sort_by(&:id).map do |doc|
           [
             doc.id,
             topic.id,

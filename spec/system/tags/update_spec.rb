@@ -24,7 +24,7 @@ RSpec.describe "Updating a Tag", type: :system do
       enter_and_choose_tag("Rhinopharyngitis")
       find("body").click
 
-      click_button "Update Tag"
+      click_button "Save tag"
       visit(tag_path(tag))
       expect(page).to have_text("Common Cold")
       expect(page).to have_text("Nasopharyngitis")
@@ -40,7 +40,8 @@ RSpec.describe "Updating a Tag", type: :system do
           tag_input.click
           tag_input.send_keys("URTI")
 
-          expect(page).to have_css(".no-results", text: "No results found", visible: true)
+          # The list is rendered on <body>, outside the field.
+          expect(page.document).to have_css(".no-results", text: "No results found", visible: true)
         end
       end
     end

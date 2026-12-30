@@ -13,6 +13,6 @@ class CsvGenerator::TopicAuthors < CsvGenerator::Base
   end
 
   def scope
-    language.topics.active.map { |topic| [ topic.id, 0 ] }
+    language.topics.active.order(:id).map { |topic| [ topic.id, 0 ] }
   end
 end

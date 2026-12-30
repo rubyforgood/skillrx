@@ -1,21 +1,48 @@
 @import "tailwindcss";
+/* Ruby For Good design system tokens, vendored from @rubyforgood/design-system@0.1.10
+   (tokens/theme.css). See docs/design/design.md. */
+@import "./rfg-theme.css" theme(static);
 @import "./components/sidebar.css";
 @import "./components/tom-select.css";
+@import "./components/jobs.css";
+
+/* SkillRx's Local answers to the design system's token roles (docs/design/design.md, "Color").
+   `static` so every token is emitted even when no utility class uses it: the Web Components read
+   them as CSS variables from inside their shadow roots, where Tailwind can't see the usage. */
+@theme static {
+  /* Brand: the SkillRx logo blue. 600 on white is 7.6:1, 700 on brand-50 is 8.6:1. */
+  --color-brand-50: #eef6fb;
+  --color-brand-100: #d5e8f4;
+  --color-brand-600: #055889;
+  --color-brand-700: #044a72;
+
+}
+
+/* Figtree, self-hosted (SIL Open Font License, app/assets/fonts/figtree/OFL.txt). */
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("figtree/figtree-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 500; font-display: swap; src: url("figtree/figtree-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url("figtree/figtree-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; font-display: swap; src: url("figtree/figtree-latin-700-normal.woff2") format("woff2"); }
 
 /* Form Styles */
+/* Form controls (docs/design/design.md, "Forms"). One look for every text field, select and
+   textarea in the app. The border is neutral-500 (4.76:1 on white) so a field's edge meets WCAG
+   1.4.11's 3:1, like Material 3's outlined field and IBM Carbon. Decided 2026-11-24. */
 .form-label {
-  @apply block text-sm font-semibold text-gray-700 mb-2;
+  @apply mb-1.5 block text-sm font-medium text-neutral-700;
 }
 
 .form-input,
 .form-select,
 .form-textarea {
-  @apply w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-sm transition-all duration-200 bg-gray-50;
+  @apply block min-h-10 w-full rounded-control border border-neutral-500 bg-white px-3 py-2 text-[15px] text-neutral-900
+         placeholder:text-neutral-500;
 }
 
 .form-select {
   appearance: none;
   padding-right: 2.5rem;
+  background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2362748e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m6 8 4 4 4-4'/%3e%3c/svg%3e") no-repeat right 0.625rem center / 1.25rem;
 }
 
 .form-textarea {
@@ -25,13 +52,7 @@
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
-  @apply outline-none border-blue-500 ring-4 ring-blue-500/10 bg-white;
-}
-
-.form-input:hover:not(:focus),
-.form-select:hover:not(:focus),
-.form-textarea:hover:not(:focus) {
-  @apply border-gray-300;
+  @apply outline-2 outline-offset-1 outline-brand-600;
 }
 
 .form-required {
@@ -39,401 +60,318 @@
 }
 
 .form-help-text {
-  @apply mt-2 text-xs text-gray-500;
-}
-
-.form-grid {
-  @apply grid gap-6;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
-.form-grid-full {
-  grid-column: 1 / -1;
-}
-
-/* Alternative Input Styles (lighter borders, less padding) */
-.input-label {
-  @apply block text-sm font-semibold text-gray-700 mb-2;
-}
-
-.input-field {
-  @apply w-full border border-gray-300 rounded-lg text-sm transition-all duration-200 bg-white;
-  padding: 0.625rem 0.875rem;
-}
-
-.input-field:focus {
-  @apply outline-none border-blue-500 bg-white;
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-}
-
-.input-field:hover:not(:focus):not(:disabled) {
-  @apply border-gray-400;
-}
-
-.input-field:disabled {
-  @apply bg-gray-100 text-gray-500;
-}
-
-.select-field {
-  @apply w-full border border-gray-300 rounded-lg text-sm bg-white transition-all duration-200 cursor-pointer;
-  padding: 0.625rem 2.5rem 0.625rem 0.875rem;
-  appearance: none;
-}
-
-.select-field:focus {
-  @apply outline-none border-blue-500;
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-}
-
-.select-field:hover:not(:focus) {
-  @apply border-gray-400;
-}
-
-/* Custom gradient backgrounds */
-.bg-gradient-blue {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-}
-
-.bg-gradient-gray {
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-}
-
-.bg-gradient-page {
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-}
-
-.bg-gradient-purple {
-  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
-}
-
-.bg-gradient-green {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-}
-
-.bg-gradient-red {
-  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-}
-
-.bg-gradient-amber {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-}
-
-/* Custom shadows */
-.shadow-blue {
-  box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4),
-    0 4px 6px -2px rgba(59, 130, 246, 0.05);
-}
-
-.shadow-blue-lg {
-  box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.4),
-    0 10px 10px -5px rgba(59, 130, 246, 0.1);
-}
-
-/* Pagy */
-nav.pagy {
-  @apply flex items-center justify-center my-4;
-}
-
-nav.pagy a {
-  @apply px-4 py-2 border border-gray-300 bg-gray-100 text-gray-700 font-medium text-sm transition-colors duration-200 rounded-none;
-  margin-left: -1px;
-}
-
-nav.pagy a:first-child {
-  @apply rounded-l-lg;
-  margin-left: 0;
-}
-
-nav.pagy a:last-child {
-  @apply rounded-r-lg;
-}
-
-nav.pagy a.gap {
-  @apply border-l-2 border-r-2 bg-white;
-}
-
-/* Layout Utilities */
-.page-container {
-  @apply min-h-screen py-1;
-}
-
-.content-wrapper {
-  @apply max-w-7xl mx-auto overflow-x-hidden p-4 pb-16 min-h-screen;
-}
-
-.section-spacing {
-  margin-bottom: 2rem;
-}
-
-.section-spacing-lg {
-  margin-bottom: 2.5rem;
-}
-
-/* Flexbox Utilities */
-.flex-between {
-  @apply flex justify-between items-center;
-}
-
-.flex-between-wrap {
-  @apply flex justify-between items-center flex-wrap gap-4;
-}
-
-.flex-center {
-  @apply flex items-center gap-4;
-}
-
-.flex-center-sm {
-  @apply flex items-center gap-2;
-}
-
-/* Card Components */
-.card-elevated {
-  @apply bg-white rounded-2xl shadow-lg border border-gray-200;
-}
-
-.card-header-gradient {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-  @apply p-6 text-white;
-}
-
-.card-body {
-  @apply p-8;
-}
-
-.card-body-sm {
-  @apply p-6;
-}
-
-/* Icon Containers */
-.icon-wrapper {
-  @apply p-3 rounded-xl flex-shrink-0;
-}
-
-.icon-wrapper-sm {
-  @apply p-2 rounded-lg;
-}
-
-.icon-wrapper-translucent {
-  background: rgba(255, 255, 255, 0.2);
-  @apply p-2 rounded-lg;
-}
-
-.icon-size {
-  @apply w-4 h-4;
-}
-
-.icon-size-md {
-  @apply w-5 h-5;
-}
-
-.icon-size-lg {
-  @apply w-6 h-6;
-}
-
-/* Typography */
-.page-title {
-  @apply text-4xl font-bold text-gray-800 m-0;
-}
-
-.page-subtitle {
-  @apply text-gray-500 m-0 text-base;
-}
-
-.section-title {
-  @apply text-xl font-semibold m-0;
-}
-
-.form-label-styled {
-  @apply block font-semibold text-gray-700 mb-3 text-sm;
-}
-
-.label-with-icon {
-  @apply flex items-center gap-2;
-}
-
-.text-required {
-  @apply text-red-600;
-}
-
-.text-muted {
-  @apply text-gray-500 text-xs mt-2;
-}
-
-/* Error/Alert Components */
-.alert-error {
-  @apply bg-red-50 border border-red-200 rounded-xl p-6 mb-8;
-}
-
-.alert-error-title {
-  @apply text-red-600 font-semibold m-0 text-base;
-}
-
-.alert-error-list {
-  @apply m-0 pl-6 text-red-600 text-sm;
-}
-
-/* Breadcrumb */
-.breadcrumb-nav {
-  @apply text-sm text-gray-500;
-}
-
-.breadcrumb-list {
-  @apply flex gap-2 list-none p-0 m-0;
-}
-
-.breadcrumb-separator {
-  @apply text-gray-300;
-}
-
-.breadcrumb-current {
-  @apply text-gray-700 font-medium;
-}
-
-/* Grid Layouts */
-.form-grid {
-  @apply grid gap-8;
-}
-
-.form-grid-auto {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-}
-
-/* Info Panel */
-.info-panel {
-  @apply bg-gray-50 border-2 border-gray-200 rounded-xl p-6;
-}
-
-/* Table Styles */
-.table-header {
-  @apply py-5 px-6 text-left text-xs font-bold text-slate-600 uppercase tracking-wider;
-}
-
-.table-cell {
-  @apply py-5 px-6;
-}
-
-.user-avatar {
-  @apply w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-semibold text-sm;
-}
-
-.badge-admin {
-  @apply inline-flex items-center gap-1.5 bg-gradient-to-br from-red-600 to-red-700 text-white py-1.5 px-3 rounded-full text-xs font-semibold;
-}
-
-.badge-contributor {
-  @apply inline-flex items-center gap-1.5 text-white py-1.5 px-3 rounded-full text-xs font-semibold;
-}
-
-.badge-provider {
-  @apply text-white py-1 px-2 rounded-full font-semibold;
-  font-size: 0.625rem;
-}
-
-.btn-view {
-  @apply bg-blue-500 text-white py-2 px-3 rounded-md no-underline text-xs font-semibold inline-flex items-center gap-1.5 transition-all hover:bg-blue-600;
-}
-
-.btn-edit {
-  @apply bg-gray-500 text-white py-2 px-3 rounded-md no-underline text-xs font-semibold inline-flex items-center gap-1.5 transition-all hover:bg-gray-600;
-}
-
-.empty-state {
-  @apply p-12 px-6 text-center;
-}
-
-.pagination-footer {
-  @apply bg-gray-50 p-6 border-t border-gray-200 flex justify-between items-center;
-}
-
-/* Form Container */
-.form-container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-/* Success Alert */
-.alert-success {
-  @apply bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-8;
-}
-
-nav.pagy a:hover:not(.current):not(.gap) {
-  @apply bg-blue-800 text-white border-blue-800;
-}
-
-nav.pagy a.current {
-  @apply bg-blue-600 text-white border-blue-600 font-semibold;
-}
-
-/* Responsive Table Styles */
-@media (max-width: 768px) {
-  .hide-mobile {
-    display: none !important;
-  }
-  .table-container table {
-    table-layout: auto !important;
-  }
-}
-
-.table-container table td:not(.actions-col),
-.table-container table th:not(.actions-col) {
-  word-wrap: break-word;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}
-
-.table-container table td.actions-col {
-  white-space: nowrap;
-}
-
-.help-text {
-  @apply mt-2 text-xs text-gray-500 m-0;
-}
-
-/* Beacon Configuration Admin View styles */
-.beacon-online {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    background-color: #10b981;
-    border-radius: 50%;
-    animation: pulse-green 2s infinite;
-}
-
-.beacon-online-large {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  background-color: #10b981;
-  border-radius: 50%;
-  animation: pulse-green 2s infinite;
-}
-
-.beacon-offline {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    background-color: #ef4444;
-    border-radius: 50%;
-}
-
-.beacon-offline-large {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  background-color: #ef4444;
-  border-radius: 50%;
-}
-
-@keyframes pulse-green {
-    0%, 100% {
-      opacity: 1;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-    }
-    50% {
-      opacity: 0.8;
-      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
-    }
-}
+  @apply mt-1.5 text-sm text-neutral-500;
+}
+
+/* Pagination (pagy's series nav). Matches the design system's pagination: plain page links, the
+   current page filled with the brand color, unavailable links muted. */
+nav.pagy { @apply m-0 flex flex-wrap items-center gap-1; }
+nav.pagy a { @apply inline-flex min-h-8 min-w-8 items-center justify-center rounded-control px-2 text-sm font-medium text-neutral-700 no-underline; }
+nav.pagy a[href]:hover { @apply bg-neutral-100 text-neutral-900; }
+nav.pagy a[aria-current="page"] { @apply bg-brand-600 text-white; }
+nav.pagy a[aria-disabled="true"] { @apply text-neutral-500; }
+nav.pagy a.gap { @apply pointer-events-none; }
+nav.pagy a:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+
+/* Sign-in and password pages: docs/design/design.md, "Sign-in". A centered card, as GitHub,
+   Stripe, Linear and Atlassian do. */
+.auth { @apply flex min-h-screen flex-col items-center justify-center gap-6 bg-neutral-50 px-4 py-12; font-family: var(--font-sans); }
+.auth-logo img { @apply h-14; }
+.auth-card { @apply w-full max-w-md rounded-surface border border-neutral-200 bg-white p-8 shadow-surface; }
+.auth-card h1 { @apply m-0 text-2xl font-bold tracking-tight text-neutral-900; }
+.auth-lede { @apply mt-1 mb-0 text-neutral-500; }
+.auth-form { @apply mt-6 flex flex-col gap-5; }
+.auth-row { @apply flex justify-end text-sm; }
+.auth-form rfg-button { @apply w-full; }
+.auth-help { @apply m-0 text-center text-sm text-neutral-500; }
+.auth a, .auth-help a { @apply font-medium text-brand-700 underline underline-offset-2 hover:text-brand-600; }
+.auth-foot { @apply text-sm; }
+.auth a:focus-visible { @apply rounded-sm outline-2 outline-offset-2 outline-brand-600; }
+
+/* The public home page: docs/design/design.md, "Home page". One accent color (the brand blue),
+   no gradients, no entrance animation. */
+.site { @apply bg-white text-neutral-900; font-family: var(--font-sans); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { .site { scroll-behavior: auto; } }
+.site section[id] { scroll-margin-top: 4.5rem; }
+.site-wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-8; }
+.site-head { @apply sticky top-0 z-40 border-b border-neutral-200 bg-white; }
+.site-head-row { @apply flex h-[4.25rem] items-center gap-6; }
+.site-logo img { @apply h-9; }
+.site-nav { @apply ml-auto hidden items-center gap-1 md:flex; }
+.site-nav a, .site-nav-link { @apply rounded-control px-3 py-2 font-medium text-neutral-700 no-underline hover:bg-neutral-100; }
+.site-account { @apply ml-auto flex items-center gap-2 md:ml-0; }
+.site-button-primary { @apply inline-flex h-10 items-center rounded-control bg-brand-600 px-4 font-semibold text-white no-underline hover:bg-brand-700; }
+.site-contact .site-button-primary { @apply h-12 px-5; }
+.site-button-secondary { @apply cursor-pointer rounded-control border border-neutral-500 bg-white px-3.5 py-2 font-medium text-neutral-700 hover:bg-neutral-50; }
+.site-menu-button { @apply inline-flex size-10 cursor-pointer items-center justify-center rounded-control text-neutral-700 hover:bg-neutral-100 md:hidden; }
+.site-menu-button svg { @apply size-6; }
+.site-menu { @apply flex flex-col border-t border-neutral-200 px-4 py-2 md:hidden; }
+.site-menu[hidden] { display: none; }
+.site-menu a { @apply rounded-control px-3 py-2.5 font-medium text-neutral-700 no-underline hover:bg-neutral-100; }
+
+.site-hero { @apply bg-brand-700 text-white; }
+.site-hero-row { @apply grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]; }
+.site-hero h1 { @apply m-0 mb-4 text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl; }
+.site-hero p { @apply m-0 mb-8 max-w-xl text-lg text-brand-100; }
+.site-ctas { @apply flex flex-wrap gap-3; }
+.site-button-light { @apply inline-flex h-12 items-center rounded-control bg-white px-5 font-semibold text-brand-700 no-underline hover:bg-brand-50; }
+.site-button-outline { @apply inline-flex h-12 items-center rounded-control border border-white px-5 font-semibold text-white no-underline hover:bg-white/10; }
+.site-hero-card { @apply hidden flex-col gap-3.5 rounded-surface bg-white p-6 text-neutral-900 shadow-overlay lg:flex; }
+.site-hero-card-title { @apply font-semibold; }
+.site-hero-card-meta { @apply text-sm text-neutral-500; }
+.site-hero-doc { @apply flex items-center gap-3 rounded-control border border-neutral-200 p-3; }
+.site-hero-doc svg { @apply size-7 shrink-0 text-brand-600; }
+
+.site-band { @apply py-16 md:py-20; }
+.site-band-alt { @apply border-y border-neutral-200 bg-neutral-50; }
+.site-band h2 { @apply m-0 mb-2 text-3xl font-bold tracking-tight; }
+.site-sub { @apply m-0 mb-10 max-w-2xl text-lg text-neutral-500; }
+.site-grid-3 { @apply grid gap-6 md:grid-cols-3; }
+.site-feature { @apply rounded-surface border border-neutral-200 bg-white p-6; }
+.site-feature-icon { @apply mb-4 flex size-11 items-center justify-center rounded-control bg-brand-50 text-brand-700; }
+.site-feature-icon svg { @apply size-[22px]; }
+.site-feature h3 { @apply m-0 mb-1.5 text-lg font-semibold; }
+.site-feature p { @apply m-0 text-neutral-700; }
+/* Mission: the statement leads, "Our mission" is a small label above it; then three facts in the
+   features' icon tiles, without cards so the two bands don't read as one list; then subjects as
+   pill labels (not cards: those look clickable). */
+.site-mission { @apply max-w-3xl; }
+.site-band h2.site-label { @apply mb-3 text-sm font-bold tracking-[0.08em] text-brand-700 uppercase; }
+.site-statement { @apply m-0 text-2xl leading-snug font-semibold tracking-tight text-balance text-neutral-900 md:text-3xl; }
+.site-facts { @apply m-0 mt-10 grid list-none gap-x-8 gap-y-7 p-0 md:grid-cols-3; }
+.site-facts li { @apply flex gap-3.5 md:flex-col md:gap-0; }
+.site-facts .site-feature-icon { @apply shrink-0 md:mb-3; }
+.site-facts h3 { @apply m-0 mb-1 text-base font-semibold; }
+.site-facts p { @apply m-0 text-neutral-700; }
+.site-subjects { @apply mt-10 flex flex-wrap items-center gap-x-3 gap-y-2.5 border-t border-neutral-200 pt-7; }
+.site-subjects h3 { @apply m-0 mr-2 text-sm font-semibold text-neutral-700; }
+.site-subjects ul { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
+.site-subjects li { @apply rounded-pill border border-neutral-200 bg-white px-3 py-1 text-sm font-medium text-neutral-700; }
+.site-contact { @apply text-center; }
+.site-contact .site-sub { @apply mx-auto mb-8 text-balance; }
+.site-contact-actions { @apply flex flex-col items-center gap-3; }
+.site-contact-address { @apply m-0 text-sm text-neutral-500; }
+.site-contact-address span { @apply font-medium text-neutral-900; }
+
+.site-foot { @apply border-t border-neutral-200 py-6 text-sm text-neutral-500; }
+.site-foot-row { @apply flex flex-wrap items-center justify-between gap-4; }
+.site-foot p { @apply m-0; }
+.site-foot nav { @apply flex gap-4; }
+.site-foot a { @apply text-neutral-700 underline underline-offset-2 hover:text-neutral-900; }
+
+.site a:focus-visible, .site button:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+.site-hero a:focus-visible { @apply outline-white; }
+
+/* ---- Signed-in screens (docs/design/design.md, "Screens") ---------------------------------- */
+
+/* A screen's content column. */
+.page { @apply flex flex-col gap-5 px-4 py-6 sm:px-8; }
+
+/* Page header: the page's only <h1> (shared/_page_header). With a subtitle the actions top-align,
+   so the button isn't dragged down to the subtitle's line; without one they sit on the h1. */
+.page-header { @apply flex flex-wrap items-end justify-between gap-x-6 gap-y-3; }
+.page-header--with-subtitle { @apply items-start; }
+.page-header h1 { @apply m-0 text-2xl font-bold tracking-tight text-neutral-900; }
+.page-header p { @apply m-0 mt-1 text-neutral-500; }
+.page-header-title { @apply flex flex-wrap items-center gap-x-3 gap-y-1; }
+.page-header-actions { @apply flex flex-wrap items-center gap-2; }
+
+/* Buttons for links and server-rendered forms, matching <rfg-button>'s variants. 40px, the same
+   height as form controls, so a button beside a field lines up; sm is 32px, for table rows. */
+.button { @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-control border border-transparent
+                 px-3.5 text-sm font-medium whitespace-nowrap no-underline; }
+.button-sm { @apply min-h-8 px-2.5 text-[13px]; }
+.button-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
+.button-secondary { @apply border-neutral-500 bg-white text-neutral-900 hover:bg-neutral-50; }
+.button-ghost { @apply bg-transparent text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900; }
+.button-danger { @apply bg-danger text-white hover:brightness-95; }
+/* A destructive action with no fill (design.md, "Buttons"): neutral at rest, red only on hover
+   and focus. Repeated down a table, a red Delete on every row says nothing the word doesn't; the
+   confirmation is what protects people, not the color. Filled red (.button-danger) is for the
+   button that actually carries out the destruction, in the confirmation. */
+.button-ghost-danger { @apply bg-transparent text-neutral-700; }
+.button-ghost-danger:hover, .button-ghost-danger:focus-visible { @apply bg-rose-50 text-rose-700; }
+.button:focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+
+/* A white panel holding a table (or a form). */
+.surface { @apply overflow-hidden rounded-surface border border-neutral-200 bg-white shadow-surface; }
+
+/* Tables. 16px from the panel's edges to the first and last column, so the title's left edge and
+   the Edit button's right edge sit the same distance in. Cell padding itself comes from
+   <rfg-table>. */
+.data-table { @apply w-full border-collapse text-sm; }
+.data-table tbody th[scope="row"] { @apply min-w-56; }
+.data-table thead th { @apply border-b border-neutral-200 text-left text-[13px] font-semibold whitespace-nowrap text-neutral-500; }
+.data-table tbody th, .data-table tbody td { @apply border-b border-neutral-100 text-left align-top; }
+.data-table tbody tr:last-child > * { @apply border-b-0; }
+.data-table tbody th { @apply font-normal; }
+.data-table :is(th, td):first-child { padding-left: 1rem !important; }
+.data-table :is(th, td):last-child { padding-right: 1rem !important; }
+.data-table .numeric { @apply text-right tabular-nums; }
+.data-table .uid { @apply font-mono text-[13px] whitespace-nowrap text-neutral-500; }
+.data-table .actions-col { @apply w-px text-right whitespace-nowrap; }
+.data-table .actions-col .button { @apply -my-1.5; }
+.row-title { @apply font-semibold text-brand-700 underline-offset-2 hover:underline; }
+.row-title:focus-visible { @apply rounded-sm outline-2 outline-offset-2 outline-brand-600; }
+.row-meta { @apply mt-1 text-[13px] text-neutral-500; }
+/* A link in a row's secondary line (a beacon's region): gray like the line, underlined on hover,
+   so the row's name stays the main link, as GitHub does in its lists. */
+.row-meta a { @apply text-neutral-700 underline-offset-2 hover:text-brand-700 hover:underline; }
+.clamp-2 { @apply line-clamp-2 max-w-[38ch] text-neutral-700; }
+
+.table-foot { @apply flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 px-4 py-3; }
+.table-count { @apply m-0 text-sm text-neutral-500; }
+.table-count strong { @apply font-semibold text-neutral-900; }
+.empty { @apply border-t border-neutral-100 px-4 py-12 text-center text-neutral-500; }
+.empty p { @apply m-0; }
+.empty-title { @apply mb-1 font-semibold text-neutral-900; }
+.empty a { @apply text-brand-700 underline underline-offset-2; }
+
+
+/* ---- Forms, record pages, messages, confirmation (docs/design/design.md) ------------------ */
+.flash { @apply block; }
+.page > .flash, main > .flash { @apply mx-4 mt-4 sm:mx-8; }
+
+.form-field { @apply flex flex-col; }
+.form-field .form-label { @apply mb-1.5; }
+.form-field .form-help-text { @apply mt-0 mb-1.5; }
+.form-required { @apply ml-0.5 text-danger no-underline; }
+.form-optional { @apply font-normal text-neutral-500; }
+.form-error { @apply mt-1.5 mb-0 flex gap-1.5 text-sm text-neutral-700; }
+.form-error::before { content: "!"; @apply inline-flex size-4 shrink-0 translate-y-0.5 items-center justify-center rounded-full bg-danger text-[11px] font-bold text-white; }
+/* Every invalid control gets the red outline: text, select and textarea, a Tom Select field, a
+   checkbox list and the file drop zone. */
+.form-field--invalid :is(.form-input, .form-select, .form-textarea, .ts-control, .checklist, .dropzone) { @apply border-danger; }
+
+.form-card { @apply flex flex-col gap-6 p-6; }
+.form-section { @apply flex flex-col gap-5 border-t border-neutral-200 pt-6 first:border-t-0 first:pt-0; }
+.form-section > h2 { @apply m-0 text-base font-semibold text-neutral-900; }
+.form-grid { @apply grid gap-5 sm:grid-cols-2; }
+.form-grid .form-field--full { @apply sm:col-span-2; }
+.form-actions { @apply flex flex-wrap items-center gap-3 border-t border-neutral-200 px-6 py-4; }
+.form-actions .form-meta { @apply ml-auto text-sm text-neutral-500; }
+.form-page { @apply max-w-3xl; }
+
+.error-summary { @apply rounded-control border border-danger/40 bg-danger/5 p-4; }
+.error-summary:focus { @apply outline-2 outline-offset-2 outline-danger; }
+.error-summary h2 { @apply m-0 mb-1.5 text-base font-semibold text-neutral-900; }
+.error-summary ul { @apply m-0 list-disc pl-5 text-sm text-neutral-700; }
+
+/* A record's details: a two-column list of label and value (design.md: "A record's details are a
+   <dl>"). */
+.surface-body { @apply p-6; }
+.surface-head { @apply flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-6 py-4; }
+.surface-head h2 { @apply m-0 text-base font-semibold text-neutral-900; }
+/* A link beside a card's count ("2 providers · Change"). */
+.surface-head-link { @apply font-medium text-brand-700 underline-offset-2 hover:underline; }
+/* One sentence under a card's heading, before a list (a user's providers). */
+.surface-intro { @apply m-0 px-6 pt-4 pb-1 text-sm text-neutral-700; }
+.details { @apply m-0 grid gap-x-8 gap-y-4 sm:grid-cols-[12rem_1fr]; }
+.details dt { @apply text-sm font-medium text-neutral-500; }
+.details dd { @apply m-0 min-w-0 break-words text-neutral-900; }
+/* A link as a value ("13 topics"), like the people list's links; chips keep their own style. Not
+   `dd > a`: in development Herb wraps ERB output in a <span>. */
+.details dd a:not(.chip a) { @apply font-medium text-brand-700 underline-offset-2 hover:underline; }
+.prose-text { @apply m-0 max-w-[70ch] whitespace-pre-line text-neutral-900; }
+.chips { @apply m-0 flex list-none flex-wrap gap-1.5 p-0; }
+.chip { @apply inline-flex items-center rounded-pill bg-neutral-100 px-2.5 py-0.5 text-sm text-neutral-700; }
+.chip a { @apply text-neutral-700 no-underline hover:underline; }
+.muted { @apply text-neutral-500; }
+/* Record pages are one column at reading width (design.md, "Record pages"). */
+.record-column { @apply flex max-w-3xl flex-col gap-5; }
+/* Row metadata: one quiet line under the content (shared/_record_meta). */
+.record-meta { @apply m-0 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-neutral-500; }
+.record-meta :is(time, b) { @apply font-medium text-neutral-700; }
+/* API key: the masked key and a note on the left, the actions on the right; wraps on a phone. */
+.key-row { @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-3; }
+.key-row-key { @apply min-w-0; }
+.key-row-key code { @apply font-mono text-[15px] text-neutral-900; }
+.key-row-key p { @apply m-0 mt-0.5 text-[13px] text-neutral-500; }
+/* A row of short facts that read in sequence (an import's created, started, finished). */
+.facts { @apply m-0 grid gap-x-6 gap-y-3 sm:grid-cols-3; }
+.facts dt { @apply text-[13px] text-neutral-500; }
+.facts dd { @apply m-0 mt-0.5 text-neutral-900; }
+/* An import's errors: one column, each error its type, message, then file and topic. Long file
+   names and messages wrap inside the card. */
+.import-errors { @apply m-0 list-none p-0; }
+.import-errors li { @apply border-b border-neutral-100 px-6 py-3.5 last:border-b-0; }
+.import-error-type { @apply m-0 font-semibold text-neutral-900; }
+.import-error-message { @apply m-0 mt-0.5 text-[13px] text-neutral-500 [overflow-wrap:anywhere]; }
+.import-error-facts { @apply m-0 mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[13px]; }
+.import-error-facts div { @apply flex min-w-0 gap-1.5; }
+.import-error-facts dt { @apply text-neutral-500; }
+.import-error-facts dd { @apply m-0 min-w-0 [overflow-wrap:anywhere]; }
+.import-error-facts code { @apply font-mono text-[12px] text-neutral-700; }
+.import-error-facts a { @apply font-medium text-brand-700 underline-offset-2 hover:underline; }
+/* Summary values can be JSON (lists of files); they wrap rather than run past the card. */
+.details dd code { @apply [overflow-wrap:anywhere]; }
+.record-meta code { @apply break-all font-mono text-[12px] font-medium text-neutral-700; }
+.record-meta-copy { @apply ml-1 cursor-pointer border-0 bg-transparent p-0 text-[12px] font-medium text-brand-700 hover:underline; }
+.topic-tags { @apply mt-4 border-t border-neutral-200 pt-4; }
+
+.confirm-dialog { @apply m-auto w-full max-w-md rounded-surface border border-neutral-200 bg-white p-0 shadow-overlay; }
+.confirm-dialog::backdrop { @apply bg-neutral-900/40; }
+.confirm-dialog form { @apply flex flex-col gap-3 p-6; }
+.confirm-dialog h2 { @apply m-0 text-lg font-semibold text-neutral-900; }
+.confirm-dialog p { @apply m-0 text-neutral-700; }
+.confirm-dialog-actions { @apply mt-3 flex justify-end gap-2; }
+
+.back-link { @apply -mt-3 m-0 text-sm; }
+.back-link a { @apply text-brand-700 underline-offset-2 hover:underline; }
+.back-link a::before { content: "← "; }
+.documents { @apply m-0 flex list-none flex-col p-0; }
+.documents:empty { @apply hidden; }
+/* Icon and action sit on the name's first line, in every row, however far the name wraps
+   (previews/document-row.html): the name's line is 24px, so the 20px icon drops 2px and the 32px
+   button rises 4px to share its center. */
+.document { @apply flex items-start gap-3 border-b border-neutral-100 px-1 py-2.5 last:border-b-0; }
+.documents--list .document { @apply px-6; }
+.document svg { @apply mt-0.5 size-5 shrink-0 text-neutral-500; }
+.document .button { @apply -my-1; } /* not ">": Herb wraps link_to output in a span in development */
+/* Names wrap rather than truncate: on a phone the size and Download take most of the row, and two
+   files can differ only at the end ("introduction-t…"). Breaks at hyphens first, anywhere if needed. */
+.document-name { @apply min-w-0 flex-1 leading-6 text-brand-700 underline-offset-2 [overflow-wrap:anywhere] hover:underline; }
+.document > :not(.document-name, .document-main, svg) { @apply shrink-0; }
+/* Name and size: the size under the name on a phone (as Google Drive and iOS Files list files),
+   beside Download from sm up. */
+.document-main { @apply flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3; }
+.document-size { @apply text-[13px] leading-5 text-neutral-500 sm:shrink-0; }
+.dropzone { @apply flex cursor-pointer flex-col items-center gap-1 rounded-control border border-dashed border-neutral-500 bg-neutral-50 px-6 py-8 text-center hover:bg-neutral-100; }
+.dropzone svg { @apply size-7 text-neutral-500; }
+.dropzone-action { @apply font-semibold text-brand-700; }
+.dropzone-hint { @apply text-sm text-neutral-500; }
+.dropzone:focus-within { @apply outline-2 outline-offset-2 outline-brand-600; }
+.inline-confirm { @apply flex basis-full flex-wrap items-center gap-2 rounded-control border border-danger/40 bg-danger/5 p-3; }
+.inline-confirm p { @apply m-0 w-full text-sm text-neutral-900; }
+.text-danger { color: var(--color-rose-700); } /* red text (an error message), at the tone's 700 step; never on a button */
+
+/* Counts in a strip (beacons by status). */
+.stats { @apply m-0 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6; }
+.stat { @apply rounded-surface border border-neutral-200 bg-white px-4 py-3; }
+.stat dt { @apply text-sm text-neutral-500; }
+.stat dd { @apply m-0 mt-0.5 text-2xl font-semibold tabular-nums text-neutral-900; }
+.button-row { @apply flex flex-wrap gap-2; }
+.new-key { @apply flex flex-col gap-2 rounded-surface border border-warning/50 bg-warning/10 p-5; }
+.new-key h2 { @apply m-0 text-base font-semibold text-neutral-900; }
+.new-key p { @apply m-0 text-sm text-neutral-700; }
+.new-key-row { @apply mt-1 flex flex-wrap items-center gap-2; }
+.new-key code { @apply min-w-0 flex-1 rounded-control border border-neutral-200 bg-white px-3 py-2 font-mono text-sm break-all; }
+.row-actions { @apply inline-flex items-center gap-1; }
+.people { @apply m-0 flex list-none flex-col p-0; }
+.people li { @apply flex items-center gap-3 border-b border-neutral-100 px-6 py-3 last:border-b-0; }
+.people a { @apply font-medium text-brand-700 underline-offset-2 hover:underline; }
+.row-person { @apply inline-flex items-center gap-2.5; }
+.checkbox-field { @apply flex items-start gap-3; }
+/* A checkbox list (users form, Providers): a bordered list of rows, each a box, a name and a gray
+   line of facts. The fieldset resets the browser's border and padding. */
+.checklist-field { @apply m-0 min-w-0 border-0 p-0; }
+.checklist-field legend { @apply mb-1 p-0; }
+.checklist { @apply flex max-h-96 flex-col overflow-y-auto rounded-control border border-neutral-200; }
+.checklist-item { @apply flex cursor-pointer items-start gap-3 border-b border-neutral-100 px-3 py-2.5 text-neutral-900 last:border-b-0 hover:bg-neutral-50; }
+.checklist-item[hidden] { @apply hidden; }
+.checklist-item input[type="checkbox"] { @apply mt-0.5 size-5 shrink-0 cursor-pointer accent-brand-600; }
+.checklist-meta { @apply block text-[13px] text-neutral-500; }
+.form-help-text a { @apply font-medium text-brand-700 underline underline-offset-2; }
+.checklist-empty { @apply m-0 px-3 py-2.5 text-sm text-neutral-500; }
+.checkbox-field input[type="checkbox"] { @apply mt-0.5 size-5 shrink-0 cursor-pointer accent-brand-600; }
+.checkbox-field label { @apply cursor-pointer font-medium text-neutral-900; }

@@ -16,7 +16,8 @@ class LanguagesController < ApplicationController
     if @language.save
       redirect_to languages_path, notice: "Language was successfully created."
     else
-      render :new
+      # 422, or Turbo ignores the response and the errors never show.
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -24,8 +25,11 @@ class LanguagesController < ApplicationController
   end
 
   def update
-    @language.update(language_params)
-    redirect_to languages_path, notice: "Language was successfully updated."
+    if @language.update(language_params)
+      redirect_to languages_path, notice: "Language was successfully updated."
+    else
+      render :edit, status: :unprocessable_content
+    end
   end
 
   private

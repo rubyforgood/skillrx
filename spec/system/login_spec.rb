@@ -5,7 +5,7 @@ RSpec.describe "User Login", type: :system do
 
   before do
     visit root_path
-    click_link("Sign In")
+    click_link("Sign in")
   end
 
   context "with correct email and password" do
@@ -50,18 +50,20 @@ RSpec.describe "User Login", type: :system do
 
   context "forgotten password" do
     it "allows users to reset password" do
-      click_on("Forgot password?")
-      expect(page).to have_text("Input your email and we will send you reset password link")
-      expect(page).to have_link("Login", href: new_session_path)
+      click_on("Forgot your password?")
+      expect(page).to have_text("We'll email you a link to choose a new password.")
+      expect(page).to have_link("Sign in", href: new_session_path)
     end
   end
 
   context "after logging in" do
-    it "allows users to log out" do
+    it "allows users to sign out from the account menu" do
       fill_in "email", with: user.email
       fill_in "password", with: user.password
       click_button("Sign in")
-      click_button("Log out")
+      # The account menu's trigger is an <rfg-button>, whose real <button> is in its shadow root.
+      find(".shell-account-trigger").click
+      find("[role=menuitem]", text: "Sign out").click
       expect(page).to have_button("Sign in")
     end
   end

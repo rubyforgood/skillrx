@@ -4,6 +4,8 @@ RSpec.describe "Creating a Topic", type: :system do
   describe "there is a create topic button" do
     let!(:english) { create(:language, name: "English") }
     let!(:provider) { create(:provider) }
+    # The Provider field appears only to someone with more than one to choose from.
+    let!(:other_provider) { create(:provider) }
     let!(:tag_name) { "tag1" }
 
     before do
@@ -20,7 +22,7 @@ RSpec.describe "Creating a Topic", type: :system do
           select "English", from: "topic_language_id"
           select provider.name, from: "topic_provider_id"
           enter_and_choose_tag(tag_name)
-          click_button("Save Topic")
+          click_button("Save topic")
           expect(page).to have_text("Search")
           expect(page).to have_text("My Topic")
 
@@ -30,8 +32,8 @@ RSpec.describe "Creating a Topic", type: :system do
 
       context "when failed" do
         it "renders the form with errors" do
-          click_button("Save Topic")
-          expect(page).to have_text("Title can't be blank")
+          click_button("Save topic")
+          expect(page).to have_text("Enter a title")
         end
       end
     end
@@ -46,7 +48,7 @@ RSpec.describe "Creating a Topic", type: :system do
           fill_in "Title", with: "My Topic"
           select "English", from: "topic_language_id"
           enter_and_choose_tag(tag_name)
-          click_button("Save Topic")
+          click_button("Save topic")
           expect(page).to have_text("Search")
           expect(page).to have_text("My Topic")
 
@@ -56,8 +58,8 @@ RSpec.describe "Creating a Topic", type: :system do
 
       context "when failed" do
         it "renders the form with errors" do
-          click_button("Save Topic")
-          expect(page).to have_text("Title can't be blank")
+          click_button("Save topic")
+          expect(page).to have_text("Enter a title")
         end
       end
     end

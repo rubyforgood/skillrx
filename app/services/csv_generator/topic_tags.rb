@@ -13,9 +13,9 @@ class CsvGenerator::TopicTags < CsvGenerator::Base
   end
 
   def scope
-    language.topics.active.includes(taggings: :tag)
+    language.topics.active.includes(taggings: :tag).order(:id)
       .flat_map do |topic|
-        topic.taggings.map do |tagging|
+        topic.taggings.sort_by(&:tag_id).map do |tagging|
           [
             topic.id,
             tagging.tag.id,
