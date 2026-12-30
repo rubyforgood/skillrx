@@ -8,4 +8,9 @@ end
 
 RSpec.configure do |config|
   config.include AuthenticationHelpers, type: :request
+
+  # `sign_in` stores its cookies in the app-wide env, which the Capybara server also uses.
+  config.after(:each, type: :request) do
+    Rails.application.env_config.except!("action_dispatch.cookies", "rack.request.cookie_hash")
+  end
 end

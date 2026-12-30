@@ -38,7 +38,7 @@ RSpec.describe "Updating a Tag", type: :system do
         within "div[data-controller='select-tags']" do
           tag_input = find(".ts-control input")
           tag_input.click
-          tag_input.set("URTI")
+          tag_input.send_keys("URTI")
 
           # The list is rendered on <body>, outside the field.
           expect(page.document).to have_css(".no-results", text: "No results found", visible: true)
