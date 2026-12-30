@@ -2,12 +2,12 @@
 # if its key is revoked, otherwise what it last reported about syncing.
 module BeaconsHelper
   STATUSES = {
-    "revoked" => ["Revoked", "neutral"],
-    "synced" => ["Synced", "success"],
-    "syncing" => ["Syncing", "info"],
-    "outdated" => ["Needs update", "warning"],
-    "error" => ["Error", "danger"],
-    nil => ["Never synced", "neutral"]
+    "revoked" => [ "Revoked", "neutral" ],
+    "synced" => [ "Synced", "success" ],
+    "syncing" => [ "Syncing", "info" ],
+    "outdated" => [ "Needs update", "warning" ],
+    "error" => [ "Error", "danger" ],
+    nil => [ "Never synced", "neutral" ],
   }.freeze
 
   def beacon_status_key(beacon)

@@ -8,5 +8,4 @@ module ProvidersHelper
 
     "#{message} Its #{pluralize(count, "topic")} will be left without a provider and won't appear in any list."
   end
-
 end

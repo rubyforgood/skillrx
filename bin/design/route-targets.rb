@@ -11,7 +11,7 @@ require "json"
 IDS = {
   "languages" => Language.first, "providers" => Provider.first, "regions" => Region.first,
   "users" => User.first, "tags" => ActsAsTaggableOn::Tag.first, "topics" => Topic.first,
-  "import_reports" => ImportReport.first, "beacons" => Beacon.first
+  "import_reports" => ImportReport.first, "beacons" => Beacon.first,
 }.compact.transform_values(&:id)
 
 # Not screens. registrations#new and topics/tags#index are routed but have no controller (both 500
@@ -49,7 +49,7 @@ Rails.application.routes.routes.each do |r|
   end
   next if seen[path]
   seen[path] = true
-  targets << {path: path, controller: controller, action: action}
+  targets << { path: path, controller: controller, action: action }
 end
 
 # Jobs: the Mission Control engine's list screens, rendered in the app shell since 2026-11-26. Its

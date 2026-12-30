@@ -31,9 +31,9 @@ module ApplicationHelper
   # `aria-current` carries both the meaning and the styling; there is no separate active class.
   def nav_link_to(name_or_path, path = nil, **options, &block)
     path = name_or_path if block
-    current = nav_section_current?([path])
-    attrs = options.merge(class: ["shell-nav-link", options[:class]].compact.join(" "),
-                          aria: {current: (current ? "page" : nil)})
+    current = nav_section_current?([ path ])
+    attrs = options.merge(class: [ "shell-nav-link", options[:class] ].compact.join(" "),
+                          aria: { current: (current ? "page" : nil) })
     block ? link_to(path, **attrs, &block) : link_to(name_or_path, path, **attrs)
   end
 
