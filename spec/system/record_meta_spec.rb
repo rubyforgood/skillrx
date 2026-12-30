@@ -6,7 +6,7 @@ RSpec.describe "Record meta line", type: :system do
   let(:admin) { create(:user, :admin) }
 
   def emulate_time_zone(zone)
-    page.driver.browser.execute_cdp("Emulation.setTimezoneOverride", timezoneId: zone)
+    page.driver.current_page.command("Emulation.setTimezoneOverride", timezoneId: zone)
   end
 
   before { login_as(admin) }
